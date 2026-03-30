@@ -29,10 +29,12 @@ strategy games.
 \section{Group Members}\label{group-members}
 
 \begingroup
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.22}
-\begin{longtable}{p{0.24\textwidth} p{0.16\textwidth} p{0.46\textwidth}}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{adjustwidth}{-0.45cm}{-0.45cm}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{0.31\linewidth} >{\RaggedRight\arraybackslash}p{0.17\linewidth} >{\justifying\arraybackslash}p{0.44\linewidth}@{}}
+\caption{Group members, roles, and responsibilities.\label{tab:group-members}}\\
 \toprule
 \rowcolor{tableheader}
 \textbf{Name} & \textbf{Role} & \textbf{Responsibilities} \\
@@ -73,11 +75,12 @@ development.} \\
 \cellcolor{softyellow}\memberemail{128070702+camilouribeg@users.noreply.github.com} &
 \cellcolor{softyellow}\textbf{Design and Documentation Support} &
 \cellcolor{softyellow}{\justifying
-\hl{Temporary placeholder responsibilities: support report design,
+\textbf{Temporary placeholder responsibilities:} support report design,
 layout improvement, and documentation assistance. Update tomorrow when
-the exact tasks are confirmed.}} \\
+the exact tasks are confirmed.} \\
 \bottomrule
 \end{longtable}
+\end{adjustwidth}
 \endgroup
 
 \section{Game Concept \& Learning
@@ -115,9 +118,9 @@ Not only does this add functionality to distinguish between the quantum concepts
 }
 
 \conceptentry{Superposition -- Split Moves}{
-A split move is when non-pawn pieces can move to two different target squares by using a standard jump or standard slide. For example, when we start the match, the white horse is on b1. After making its first move, it now exists in a1 and c3 as a superposition. For split moves, a target square is only valid when it is empty and if the piece will not capture any opponent pieces. Split moves are limited to creating a superposition of two different positions.
+A split move is when non-pawn pieces can move to two different target squares by using a standard jump or standard slide. For example, when we start the match, the white knight is on b1. After making its first move, it now exists in a1 and c3 as a superposition. For split moves, a target square is only valid when it is empty and if the piece will not capture any opponent pieces. Split moves are limited to creating a superposition of two different positions.
 }{
-Split move creates unpredictability in quantum chess. As the game now has many distinct outcomes, it forces the players to think of plans for multiple possibilities. By limiting the superposition to two positions, it avoids cluttering the board and creates a more user-friendly experience.
+A split move creates unpredictability in quantum chess. As the game now has many distinct outcomes, it forces the players to think of plans for multiple possibilities. By limiting the superposition to two positions, it avoids cluttering the board and creates a more user-friendly experience.
 }
 
 \conceptentry{Quantum Measurement -- Collapse of superposition}{
@@ -143,13 +146,13 @@ The effect of measurement is the collapse of the state's superposition. As menti
 
 \textbf{Note:} Methods 1 and 3 will trigger measurement regardless of whether the opponent performs a deterministic classical move or a split move. However, method 2 will only trigger measurement if the opponent makes a classical move; otherwise, entanglement will be triggered between the two pieces (more on this below).
 }{
-Players will constantly be playing split moves across the board, and there needs to be sufficient ways of collapsing the superpositions. These implementations will allow players multiple ways of measuring their pieces and even their opponents' pieces. This also gives the player a sense of control rather than the game seeming like it purely relies on chance, which will increase player engagement. By limiting method 3 of measurement to apply at most two moves ago, this avoids players having to memorise the lines of action made by pieces, which otherwise would overwhelm them on top of all the other new set of quantum rules.
+Players will constantly be playing split moves across the board, and there needs to be sufficient ways of collapsing the superpositions. These implementations will allow players multiple ways of measuring their pieces and even their opponents' pieces. This also gives the player a sense of control rather than the game seeming like it purely relies on chance, which will increase player engagement. By limiting method 3 of measurement to apply at most two moves ago, this avoids players having to memorise the lines of action made by pieces, which otherwise would overwhelm them on top of all the other new quantum rules.
 }
 
 \conceptentry{Entanglement}{
 Entanglement demonstrates how the state of a chess piece is connected to the state of another piece, despite their distance on the chessboard. If one piece is affected, it will also happen to the other. The two entangled pieces can belong to the same player or either player. In quantum chess, multiple entanglements are allowed to happen. (Farina, 2021)
 
-For example, we will use the example from above. When the white knight first executes a split move to exist in a superposition at a4 and c4, if the black rook then makes a split move to a4 and f6, it becomes entangled with the white knight since they now occupy the same square, a4, in a superposition. Now, these two entangled pieces are linked, and so if one piece is measured, it will instantaneously determine the position of the other one. However, to determine which square will be chosen from the measurement of the entangled piece, we need to distinguish between the two moves. This will be initialised by the player's choice of order for the split move. To make things clear lets give an example: Player 1 plays a split move with the white knight, choosing the square c4 first and then a4. Then Player 2 plays a split move with the black rook, choosing the square f6 and then a4. Because the entanglement occurs on Player 1's first choice and Player 2's second choice, the two qubit system will be initialised through the bell state \textbar{} psi \textgreater{} = 1/sqrt(2) (\textbar01\textgreater{} + \textbar10\textgreater) where the first and second qubit in each basis \textbar01\textgreater{} or \textbar10\textgreater{} represents Player 1 and Player 2 respectively and the qubit's value represents the position chosen once measured. E.g. Say Player 1's knight later gets measured and collapses randomly on a square that they picked as their second choice, the value of the first qubit has been measured to be a 1. This then guarantees that the value of the second qubit is 0 from the entangled quantum state. Alternatively, if the entanglement occurs on Player 1 and Player 2's first or second choice, the system takes on the Bell state \textbar{} psi \textgreater{} = 1/sqrt(2) (\textbar00\textgreater{} + \textbar11\textgreater).
+For example, we will use the example from above. When the white knight first executes a split move to exist in a superposition at a4 and c4, if the black rook then makes a split move to a4 and f6, it becomes entangled with the white knight since they now occupy the same square, a4, in a superposition. Now, these two entangled pieces are linked, and so if one piece is measured, it will instantaneously determine the position of the other one. However, to determine which square will be chosen from the measurement of the entangled piece, we need to distinguish between the two moves. This will be initialised by the player's choice of order for the split move. To make things clear, let's give an example: Player 1 plays a split move with the white knight, choosing the square c4 first and then a4. Then Player 2 plays a split move with the black rook, choosing the square f6 and then a4. Because the entanglement occurs on Player 1's first choice and Player 2's second choice, the two-qubit system will be initialised through the Bell state \textbar{} psi \textgreater{} = 1/sqrt(2) (\textbar01\textgreater{} + \textbar10\textgreater) where the first and second qubit in each basis \textbar01\textgreater{} or \textbar10\textgreater{} represents Player 1 and Player 2 respectively and the qubit's value represents the position chosen once measured. E.g. Say Player 1's knight later gets measured and collapses randomly on a square that they picked as their second choice, the value of the first qubit has been measured to be a 1. This then guarantees that the value of the second qubit is 0 from the entangled quantum state. Alternatively, if the entanglement occurs on Player 1 and Player 2's first or second choice, the system takes on the Bell state \textbar{} psi \textgreater{} = 1/sqrt(2) (\textbar00\textgreater{} + \textbar11\textgreater).
 
 \begin{center}
 \includegraphics[width=1.55in]{media/image8.png}
@@ -183,32 +186,24 @@ If you check your opponent's king with a classical move, then the game continues
 
 \begin{center}
 \includegraphics[width=1.45in]{media/image14.png}
-
-\emph{The king is in partial check by the bishop on b4}
 \end{center}
 
 1. The king must move out of the way.
 
 \begin{center}
 \includegraphics[width=1.45in]{media/image4.png}
-
-\emph{The king can escape to g8}
 \end{center}
 
 2. The partial check can be blocked by another piece (must be a classical move).
 
 \begin{center}
 \includegraphics[width=1.55in]{media/image15.png}
-
-\emph{The knight can block the partial check by moving to c5}
 \end{center}
 
 3. The threat must be neutralised via measurement (see Quantum Measurement -- Collapse of superposition). This third option is risky since there is a chance that by measuring the attacker, the state collapses on the square that partially checks the king. If this occurs, then the person loses, but if the state collapses on the other square, then the king is no longer in a partial check. Due to the risk involved, this option should only be used in dire situations.
 
 \begin{center}
 \includegraphics[width=1.55in]{media/image5.png}
-
-\emph{In this modified position, there is nowhere for the king to escape to, and there is no piece that can block the partial check. Hence, the only move for black is to measure the bishop on b4 by attacking it with the rook and hope that the bishop's position collapses on b2 instead of b4, otherwise white wins the game via checkmate.}
 \end{center}
 
 Regardless of whether the king is checked through a deterministic or a split move, if none of the three above mentioned actions can legally be made in response, then the king is in checkmate and the game ends.
@@ -328,16 +323,16 @@ piece (bishop) with one of the position for both set be on the same
 square of the board, thus when their next turn comes around - if there
 is no interference - they get an evolved piece (knight-bishop) due to
 the 100\% mixture of both.
-\item \textbf{BUT}, if the Opponent on his turn determines to move to a place
+\item \textbf{BUT}, if the Opponent on their turn decides to move to a place
 where one of these Player pieces would land (with a 100\% probability
-piece), it causes the Players piece to be forced into the other position
-they picked. If the Opponent decided to move on his second turn another
+piece), it causes the Player's piece to be forced into the other position
+they picked. If the Opponent decided to move on their second turn another
 piece (also 100\%) to that final location where the Players prior piece
-was necessitated to move, it would cause that Players piece to be lost.
+was necessitated to move, it would cause that Player's piece to be lost.
 \end{itemize}
 
 \noindent\ul{What if the Opponent or the Player moved a 50\% probability piece
-onto the others 50\% probability piece?}
+onto the other's 50\% probability piece?}
 \begin{itemize}
 \item It would cause the two to be Married, now both players control the piece
 - and can fight over it on their respective turns, (would this be fun to
@@ -347,7 +342,7 @@ to)
 
 \noindent\textbf{Regarding qubits and limitations}
 \begin{itemize}
-\item Turn it into a gameplay element? Perhaps a Players positions for their
+\item Turn it into a gameplay element? Perhaps a player's positions for their
 prior moves are measured on every next turn they receive- and the same
 for the opponent. Thus each opposing player has the option to interfere
 with the other before states are finalised
@@ -390,7 +385,7 @@ split move, teleport, or entanglement would consume energy.
   (Hand-drawn diagrams are acceptable if neat and legible)
 \end{itemize}
 
-\subsection{1. High-Level Quantum System
+\subsection{High-Level Quantum System
 Overview}\label{high-level-quantum-system-overview}
 
 The Quantum Chess prototype uses a hybrid architecture combining a
@@ -431,7 +426,7 @@ represent multiple branches or relationships between different pieces.
 This allows the design to be extended to entanglement and more
 probability interactions.
 
-\subsection{2. Conceptual Circuit Diagrams and Algorithm
+\subsection{Conceptual Circuit Diagrams and Algorithm
 Sketches}\label{conceptual-circuit-diagrams-and-algorithm-sketches}
 
 The three hand-drawn circuit diagrams illustrate the three main quantum
@@ -439,7 +434,7 @@ concepts used in the prototype: superposition, weighted outcomes, and
 entanglement. These diagrams are used to demonstrate how quantum
 mechanics is incorporated into the game.
 
-\subsubsection{2.1 Create Superposition}\label{create-superposition}
+\subsubsection{Create Superposition}\label{create-superposition}
 
 The first circuit applies a Hadamard gate to a single qubit and then
 measures it. This creates a superposition state with equal probability
@@ -450,9 +445,24 @@ this move remains undecided. After measurement, the piece collapses to a
 specific classical square. This directly corresponds to the
 split-mechanic described in the project notes.
 
-\includegraphics[width=6.26772in,height=2.55556in]{media/image13.jpg}
+\begin{figure}[H]
+\centering
+\fcolorbox{tableheader!70!black}{white}{%
+\begin{minipage}{0.9\textwidth}
+\centering
+\vspace{0.5em}
+{\large\textbf{Create Superposition:} $\ket{\psi} = \frac{1}{\sqrt{2}}(\ket{0} + \ket{1})$}
 
-\subsubsection{2.2 Probability
+\vspace{0.8em}
+\includegraphics[width=0.96\textwidth]{media/image13_superposition_clean.png}
+\vspace{0.5em}
+\end{minipage}%
+}
+\caption{Single-qubit superposition circuit used to model a split move.}
+\label{fig:create-superposition}
+\end{figure}
+
+\subsubsection{Probability
 Accumulation}\label{probability-accumulation}
 
 The second circuit diagram adds a y-rotation gate to the initial 0 ket
@@ -481,22 +491,51 @@ to a state that might already be in a superposition since the angle
 parameter the gate takes as an input is additive, i.e.
 R\textsubscript{y}(θ) * R\textsubscript{y}(θ) = R\textsubscript{y}(2θ).
 
-\includegraphics[width=6.11458in,height=2.92627in]{media/image17.jpg}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{media/image17_probability_clean.png}
+\caption{Probability-accumulation circuit using an $R_y(\theta_1)$ rotation before measurement.}
+\label{fig:probability-accumulation}
+\end{figure}
 
-Table of Probabilities and Angles:
+\noindent\textbf{Probability accumulation (u = n):}
+\medskip
 
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1033}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4344}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4623}}@{}}
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-n
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-P\textsubscript{n}(1)
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-θ\textsubscript{n}
-\end{minipage} \\
+\noindent\textbf{State preparation:}
+\[
+\ket{\psi} = \cos\left(\frac{\theta_n}{2}\right)\ket{0} + \sin\left(\frac{\theta_n}{2}\right)\ket{1}
+\]
+
+\noindent\textbf{Rotation angle:}
+\[
+\theta_n = 2\arcsin\left(\sqrt{\frac{1}{1+n^{-2}}}\right)
+\]
+
+\noindent\textbf{Equivalent probability of measuring $\ket{1}$:}
+\[
+P(1) = \frac{1}{1+n^{-2}}, \quad n\in\mathbb{N}
+\]
+
+\noindent\textbf{Circuit meaning:} apply an $R_y(\theta_n)$ rotation to qubit $q_0$, then measure $q_0$ in the computational basis to produce the classical outcome $c$.
+
+\begingroup
+\small
+\setlength\LTleft{0pt}
+\setlength\LTright{0pt}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
+\arrayrulecolor{tableheader!80!black}
+\begin{adjustwidth}{-0.45cm}{-0.45cm}
+\begin{longtable}{|>{\centering\arraybackslash}p{0.12\linewidth}|
+  >{\centering\arraybackslash}p{0.38\linewidth}|
+  >{\centering\arraybackslash}p{0.38\linewidth}|}
+\caption{Probability accumulation values and corresponding rotation angles.\label{tab:probability-angles}}\\
+\hline
+\rowcolor{tableheader}
+\tableheadcell{$n$} &
+\tableheadcell{$P_n(1)$} &
+\tableheadcell{$\theta_n$} \\
+\hline
 \begin{minipage}[b]{\linewidth}\raggedright
 1
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -532,13 +571,16 @@ P\textsubscript{n}(1)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 2.7250
 \end{minipage} \\
-\midrule\noalign{}
+\hline
 \endhead
-\bottomrule\noalign{}
+\hline
 \endlastfoot
 \end{longtable}
+\end{adjustwidth}
+\arrayrulecolor{black}
+\endgroup
 
-\subsubsection{2.3 Bell State}\label{bell-state}
+\subsubsection{Bell State}\label{bell-state}
 
 The third circuit diagram uses a Hadamard gate followed by a controlled
 operation to create a Bell state between two qubits. This is the
@@ -550,31 +592,69 @@ possible results of the other part. This provides a natural
 circuit-level representation for the project's entanglement mechanics
 and other linked interactions that may be added later.
 
-\includegraphics[width=6.26772in,height=3.41667in]{media/image12.jpg}
+\begin{figure}[H]
+\centering
+\fcolorbox{tableheader!70!black}{white}{%
+\begin{minipage}{0.92\textwidth}
+\centering
+\vspace{0.5em}
+{\large\textbf{Bell State:} $\ket{\psi} = \frac{1}{\sqrt{2}}(\ket{00} + \ket{11})$}
 
-\subsubsection{2.4 Merging of Superposition
+\vspace{0.8em}
+\includegraphics[width=0.96\textwidth]{media/image13_clean.png}
+\vspace{0.5em}
+\end{minipage}%
+}
+\caption{Two-qubit Bell-state circuit used to represent entanglement between linked outcomes.}
+\label{fig:bell-state}
+\end{figure}
+
+\subsubsection{Merging of Superposition
 (Interference)}\label{merging-of-superposition-interference}
 
-This fourth circuit diagram applies a Hadamard gate followed by an
-R\textsubscript{z}(ϕ) gate, followed by a second Hadamard gate. This
-circuit will be applied whenever a player wants to merge a piece in
-superposition into a deterministic position, which will occur with a
-certain probability P(0) = cos\^{}2(ϕ/2).
+This fourth circuit diagram generalises the merge process by combining a
+rotation about the y-axis, a phase rotation, and a final Hadamard gate
+before measurement. In this model, the R\textsubscript{y}(θ) gate
+encodes the current weighting between the two branches being merged,
+while the R\textsubscript{z}(ϕ) gate encodes the phase difference
+between those branches. The final Hadamard gate recombines the paths so
+that interference affects the measurement outcome.
 
-Instead of the probability at the recombined square being 100\% that is
-independent of phase (P(at merged square) = \textbar α\textbar\^{}2 +
-\textbar β\textbar\^{}2 = 1), our probability takes interference into
-account and relies on the phase difference of the state. The probability
-equations, P(0) = cos\^{}2(Δϕ/2) and P(1) = sin\^{}2(Δϕ/2), are
-calculated from applying a Hadamard gate, followed by an
-R\textsubscript{z}(Δϕ) gate, followed by a second Hadamard gate to the
-quantum state. Since each pathing of the piece could have arrived at the
-merge square with differing histories, this is what encodes the phase
-difference: identical histories give Δϕ = 0, vastly different histories
-give Δϕ = π, with partially different histories giving intermediate
-values. These phases are to be defined as the difference between the
-weighted sum of events (including moves made and distance travelled with
-weighting π/2 and π/4, respectively) between the two pathings.
+Using this circuit, the merge probability is no longer determined only
+by phase. Instead, it depends on both the branch weighting and the phase
+difference. Starting from \(\ket{0}\), the circuit prepares the state
+
+\[
+\ket{\psi_{\mathrm{merge}}} = H\,R_z(\Delta\phi)\,R_y(\theta)\ket{0},
+\]
+
+which gives measurement probabilities
+
+\[
+P(0) = \frac{1 + \sin(\theta)\cos(\Delta\phi)}{2},
+\qquad
+P(1) = \frac{1 - \sin(\theta)\cos(\Delta\phi)}{2}.
+\]
+
+This makes the diagram consistent with the earlier probability
+accumulation idea: θ controls how strongly one branch is favoured,
+whereas Δϕ controls whether the recombination is constructive or
+destructive. When \(\theta = \pi/2\), the two branches have equal
+weight, and the model reduces to the simpler interference form
+\(P(0)=\cos^2(\Delta\phi/2)\) and \(P(1)=\sin^2(\Delta\phi/2)\).
+
+Instead of the probability at the recombined square being 100\% and
+independent of phase
+\((P(\text{merged square}) = \lvert \alpha \rvert^2 + \lvert \beta \rvert^2 = 1)\),
+our probability takes interference into account and relies on the phase
+difference of the state. Since each pathing of the piece could have
+arrived at the merge square with differing histories, this is what
+encodes the phase difference: identical histories give Δϕ = 0, very
+different histories push Δϕ toward \(\pi/2\), with partially different
+histories giving intermediate values. These phases are defined as the
+difference between the weighted sum of events, including moves made and
+distance travelled, with weighting \(\pi/2\) and \(\pi/4\),
+respectively, between the two pathings.
 
 Therefore, we define,
 
@@ -585,19 +665,52 @@ traversed, and w\textsubscript{N} and w\textsubscript{D} are the
 weightings of N and D, respectively.
 
 This equation gives Δϕ = 0 when N\textsubscript{α} = N\textsubscript{β}
-since the exponential becomes exp(0) = 1 → π/2(1 - 1) = 0; and Δϕ = π/2
+since the exponential becomes exp(0) = 1, which gives
+\(\pi/2(1 - 1) = 0\); and Δϕ = π/2
 when N\textsubscript{α} \textgreater\textgreater{} N\textsubscript{β} or
 N\textsubscript{β} \textgreater\textgreater{} N\textsubscript{α},
-exp(...) → 0 and hence Δϕ = π/2(1 - 0) = π/2.
+exp(...) → 0 and hence \(\Delta\phi = \pi/2(1 - 0) = \pi/2\).
 
 The qubit that is measured from these probabilities now encodes a
-different physical meaning on the board: P(0) measures the likelihood
-that the piece actually merges, and its complementary probability P(1) =
-1 - P(0) gives the likelihood that the pieces never make the merge move.
+different physical meaning on the board: \(P(0)\) measures the
+likelihood that the piece actually merges, and its complementary
+probability \(P(1)=1-P(0)\) gives the likelihood that the pieces do not
+successfully complete the merge move.
 
-\includegraphics[width=6.26772in,height=2.875in]{media/image10.jpg}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{media/image10_interference_clean.png}
+\caption{Generalised interference-based merge circuit with branch weighting and phase rotation.}
+\label{fig:interference-merge}
+\end{figure}
 
-\subsection{3. Influence of Quantum Effects on Gameplay
+\noindent\textbf{Merging Move – Introducing Phase Difference for Interference}
+\medskip
+
+\noindent\textbf{Amplitude parameter:}
+\[
+\theta = 2\,\arccos\left(\lvert \alpha \rvert\right)
+\]
+
+\noindent\textbf{General state:}
+\[
+\lvert\psi\rangle = \alpha\lvert 0\rangle + \beta\lvert 1\rangle
+\]
+
+\noindent\textbf{Phase difference:}
+\[
+\Delta\phi
+= \frac{\pi}{2}\left(
+1 - \exp\left(
+-k\left[
+ w_N\left(1-\frac{\min(N_\alpha,N_\beta)}{\max(N_\alpha,N_\beta)}\right)
+ + w_D\left(1-\frac{\min(D_\alpha,D_\beta)}{\max(D_\alpha,D_\beta)}\right)
+\right]
+\right)
+\right).
+\]
+
+\subsection{Influence of Quantum Effects on Gameplay
 Outcomes}\label{influence-of-quantum-effects-on-gameplay-outcomes}
 
 Quantum effects primarily influence the game's progression in the
@@ -663,31 +776,29 @@ right moment.
 
 \subsection{Tools and frameworks}\label{tools-and-frameworks}
 
+\vspace{0.35em}
 \begingroup
 \scriptsize
 \setlength\LTleft{0pt}
 \setlength\LTright{0pt}
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.08}
-\begin{longtable}[]{@{}
-  p{0.11\textwidth}
-  p{0.14\textwidth}
-  p{0.16\textwidth}
-  p{0.40\textwidth}
-  p{0.09\textwidth}@{}}
-\toprule\noalign{}
+\arrayrulecolor{tableheader!80!black}
+\begin{adjustwidth}{-0.45cm}{-0.45cm}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.11\textwidth}|
+  >{\raggedright\arraybackslash}p{0.14\textwidth}|
+  >{\raggedright\arraybackslash}p{0.16\textwidth}|
+  >{\raggedright\arraybackslash}p{0.40\textwidth}|
+  >{\raggedright\arraybackslash}p{0.09\textwidth}|}
+\caption{Tools and frameworks planned for the project.\label{tab:tools-frameworks}}\\
+\hline
 \rowcolor{tableheader}
-\begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Category}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Tool /Framework}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Description}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Explanation}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Cost}
-\end{minipage} \\
+\tableheadcell{Category} &
+\tableheadcell{Tool / Framework} &
+\tableheadcell{Description} &
+\tableheadcell{Explanation} &
+\tableheadcell{Cost} \\
+\hline
 \begin{minipage}[b]{\linewidth}\raggedright
 Quantum Core
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -700,6 +811,7 @@ that define the chess pieces\textquotesingle{} possible states.
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Free
 \end{minipage} \\
+\hline
 \begin{minipage}[b]{\linewidth}\raggedright
 Language
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -711,6 +823,7 @@ It will be used to code the quantum chess
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Free
 \end{minipage} \\
+\hline
 \begin{minipage}[b]{\linewidth}\raggedright
 Visualisation
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -722,6 +835,7 @@ It will be used to visualise the quantum chessboard
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Free
 \end{minipage} \\
+\hline
 \begin{minipage}[b]{\linewidth}\raggedright
 Ram usage
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -735,11 +849,13 @@ models.
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 \$15AUD
 \end{minipage} \\
-\midrule\noalign{}
+\hline
 \endhead
-\bottomrule\noalign{}
+\hline
 \endlastfoot
 \end{longtable}
+\end{adjustwidth}
+\arrayrulecolor{black}
 \endgroup
 
 \subsection{Risk Assessment}\label{risk-assessment}
@@ -748,40 +864,30 @@ models.
 \tiny
 \setlength\LTleft{0pt}
 \setlength\LTright{0pt}
-\setlength{\tabcolsep}{2pt}
-\renewcommand{\arraystretch}{1.05}
-\begin{longtable}[]{@{}
-  p{0.05\textwidth}
-  p{0.10\textwidth}
-  p{0.15\textwidth}
-  p{0.14\textwidth}
-  p{0.06\textwidth}
-  p{0.08\textwidth}
-  p{0.07\textwidth}
-  p{0.23\textwidth}@{}}
-\toprule\noalign{}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.08}
+\arrayrulecolor{tableheader!80!black}
+\begin{adjustwidth}{-0.45cm}{-0.45cm}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.05\textwidth}|
+  >{\raggedright\arraybackslash}p{0.09\textwidth}|
+  >{\raggedright\arraybackslash}p{0.14\textwidth}|
+  >{\raggedright\arraybackslash}p{0.13\textwidth}|
+  >{\centering\arraybackslash}p{0.06\textwidth}|
+  >{\centering\arraybackslash}p{0.09\textwidth}|
+  >{\centering\arraybackslash}p{0.09\textwidth}|
+  >{\raggedright\arraybackslash}p{0.20\textwidth}|}
+\caption{Risk assessment for the Quantum Chess project.\label{tab:risk-assessment}}\\
+\hline
 \rowcolor{tableheader}
-\begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Risk Id}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Priority Rank}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Risk description}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Trigger}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Owner}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Probability}
-
-\textbf{(L / M / H)}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Impact}
-
-\textbf{(L / M / H)}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Mitigation Response}
-\end{minipage} \\
+\tableheadcell{Risk Id} &
+\tableheadcell{Priority Rank} &
+\tableheadcell{Risk description} &
+\tableheadcell{Trigger} &
+\tableheadcell{Owner} &
+\tableheadcell{Probability\\(L / M / H)} &
+\tableheadcell{Impact\\(L / M / H)} &
+\tableheadcell{Mitigation Response} \\
+\hline
 \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{1}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -799,6 +905,7 @@ H
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Limit the number of pieces allowed to be in superposition at once.
 \end{minipage} \\
+\hline
 \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{2}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -816,6 +923,7 @@ H
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Always save a version in Colab
 \end{minipage} \\
+\hline
 \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{3}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -833,6 +941,7 @@ H
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Run a quick "pre-check" on every move before it is finalised.
 \end{minipage} \\
+\hline
 \begin{minipage}[b]{\linewidth}\raggedright
 \textbf{4}
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -850,11 +959,13 @@ M
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Top-up compute units when they are nearly run out.
 \end{minipage} \\
-\midrule\noalign{}
+\hline
 \endhead
-\bottomrule\noalign{}
+\hline
 \endlastfoot
 \end{longtable}
+\end{adjustwidth}
+\arrayrulecolor{black}
 \endgroup
 
 \subsection{Division between classical game logic and quantum
@@ -868,16 +979,20 @@ routines}\label{division-between-classical-game-logic-and-quantum-routines}
 
 \begingroup
 \small
+\setlength\LTleft{0pt}
+\setlength\LTright{0pt}
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.12}
-\begin{longtable}[]{@{}p{0.30\textwidth} p{0.62\textwidth}@{}}
-\toprule\noalign{}
+\arrayrulecolor{tableheader!80!black}
+\begin{adjustwidth}{-0.45cm}{-0.45cm}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.31\linewidth}|
+  >{\raggedright\arraybackslash}p{0.59\linewidth}|}
+\caption{Classical logic components used in the project architecture.\label{tab:classical-logic}}\\
+\hline
 \rowcolor{tableheader}
-\begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Component}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Description}
-\end{minipage} \\
+\tableheadcell{Component} &
+\tableheadcell{Description} \\
+\hline
 \begin{minipage}[b]{\linewidth}\raggedright
 ``python-chess'' library
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -885,21 +1000,25 @@ This library handles most of the classical chess logic for this project,
 such as board representation, move history, turn controller, validating
 legal moves, check and checkmate detection, castling and en passant.
 \end{minipage} \\
+\hline
 \begin{minipage}[b]{\linewidth}\raggedright
 Notation display
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Use matplotlib to decorate chess board, pieces and animations
 \end{minipage} \\
+\hline
 \begin{minipage}[b]{\linewidth}\raggedright
 Rendering Engine
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Use matplotlib to decorate chess board, pieces and animations
 \end{minipage} \\
-\midrule\noalign{}
+\hline
 \endhead
-\bottomrule\noalign{}
+\hline
 \endlastfoot
 \end{longtable}
+\end{adjustwidth}
+\arrayrulecolor{black}
 \endgroup
 
 \begin{enumerate}
@@ -911,82 +1030,98 @@ Use matplotlib to decorate chess board, pieces and animations
 
 \begingroup
 \small
+\setlength\LTleft{0pt}
+\setlength\LTright{0pt}
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.12}
-\begin{longtable}[]{@{}p{0.30\textwidth} p{0.62\textwidth}@{}}
-\toprule\noalign{}
+\arrayrulecolor{tableheader!80!black}
+\begin{adjustwidth}{-0.45cm}{-0.45cm}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.31\linewidth}|
+  >{\raggedright\arraybackslash}p{0.59\linewidth}|}
+\caption{Quantum routine components used in the project architecture.\label{tab:quantum-routines}}\\
+\hline
 \rowcolor{tableheader}
-\begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Component}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Description}
-\end{minipage} \\
+\tableheadcell{Component} &
+\tableheadcell{Description} \\
+\hline
 \begin{minipage}[b]{\linewidth}\raggedright
 Qubit Board Creation
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Use Qiskit to map each square to a qubit.
 \end{minipage} \\
+\hline
 \begin{minipage}[b]{\linewidth}\raggedright
 Superposition creation
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 The Hadamard gate on the initial state creates a superposition
 \end{minipage} \\
+\hline
 \begin{minipage}[b]{\linewidth}\raggedright
 Entanglement creation
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Hadamard followed by a CZ gate to link two qubits
 \end{minipage} \\
+\hline
 \begin{minipage}[b]{\linewidth}\raggedright
 Quantum Move (Split)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Apply a Hadamard gate to split a piece into a superposition across two
 target squares
 \end{minipage} \\
+\hline
 \begin{minipage}[b]{\linewidth}\raggedright
 Quantum Move (Merge)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Use an inverse superposition circuit to merge two superposed pieces into
 one square.
 \end{minipage} \\
+\hline
 \begin{minipage}[b]{\linewidth}\raggedright
 Interference engine
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Use phase kickback to calculate constructive or destructive probability
 interference on shared squares
 \end{minipage} \\
+\hline
 \begin{minipage}[b]{\linewidth}\raggedright
 Measurement
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Use an event detector to determine when the measurement is forced to
 happen.
 \end{minipage} \\
+\hline
 \begin{minipage}[b]{\linewidth}\raggedright
 Collapse Resolver
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Use projective measurement to perform measurement and collapse
 superpositions to definite classical states.
 \end{minipage} \\
+\hline
 \begin{minipage}[b]{\linewidth}\raggedright
 Probability overlay
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Use an opacity map to render per-square occupation probabilities on the
 board
 \end{minipage} \\
+\hline
 \begin{minipage}[b]{\linewidth}\raggedright
 Entanglement Indicator
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Use lines to draw connections between entangled pieces.
 \end{minipage} \\
+\hline
 \begin{minipage}[b]{\linewidth}\raggedright
 Quantum State Inspector
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Use the side panel renderer to debug issues.
 \end{minipage} \\
-\midrule\noalign{}
+\hline
 \endhead
-\bottomrule\noalign{}
+\hline
 \endlastfoot
 \end{longtable}
+\end{adjustwidth}
+\arrayrulecolor{black}
 \endgroup
 
 \subsection{Dynamic Generation and Execution of Quantum
@@ -1077,10 +1212,12 @@ for the final Quantum Chess game. This prototype does not merely present
 an abstract quantum circuit. It demonstrates a game mechanism that is
 already integrated with the chess movement and board interpretation.
 
+\begin{center}
 \includegraphics[width=3.10052in,height=5.23578in]{media/image1.png}
 
 \emph{Figure 2. Split-move demonstration in the initial quantum
 prototype}
+\end{center}
 
 Moreover, before executing the split move, quantum\_split() checks
 whether both target squares are classically legal from the current board
@@ -1141,25 +1278,22 @@ entanglement, and richer gameplay rules.
 \setlength\LTright{0pt}
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.05}
-\begin{longtable}[]{@{}
-  p{0.08\textwidth}
-  p{0.32\textwidth}
-  p{0.21\textwidth}
-  p{0.14\textwidth}
-  p{0.14\textwidth}@{}}
-\toprule\noalign{}
+\arrayrulecolor{tableheader!80!black}
+\begin{adjustwidth}{-0.45cm}{-0.45cm}
+\begin{longtable}{|>{\centering\arraybackslash}p{0.08\textwidth}|
+  >{\raggedright\arraybackslash}p{0.31\textwidth}|
+  >{\raggedright\arraybackslash}p{0.20\textwidth}|
+  >{\centering\arraybackslash}p{0.14\textwidth}|
+  >{\centering\arraybackslash}p{0.14\textwidth}|}
+\caption{Phase 1 schedule for the project plan deliverable.\label{tab:phase-one}}\\
+\hline
 \rowcolor{tableheader}
-\begin{minipage}[b]{\linewidth}\centering
-Week
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-Task name
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-Responsible
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-Start
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-End
-\end{minipage} \\
+\tableheadcell{Week} &
+\tableheadcell{Task name} &
+\tableheadcell{Responsible} &
+\tableheadcell{Start} &
+\tableheadcell{End} \\
+\hline
 \multirow{3}{=}{\begin{minipage}[b]{\linewidth}\raggedright
 \textbf{1}
 \end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -1187,6 +1321,7 @@ Task Distributions
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 15/03/2026
 \end{minipage} \\
+\hline
 \multirow{5}{=}{\begin{minipage}[b]{\linewidth}\raggedright
 \textbf{2}
 \end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -1233,6 +1368,7 @@ Tran
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 22/03/2026
 \end{minipage} \\
+\hline
 \multirow{3}{=}{\begin{minipage}[b]{\linewidth}\raggedright
 \textbf{3}
 \end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -1261,6 +1397,7 @@ Justin, Dexter, Yaxin
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 29/03/2026
 \end{minipage} \\
+\hline
 \multirow{2}{=}{\begin{minipage}[b]{\linewidth}\raggedright
 \textbf{4}
 \end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -1280,11 +1417,13 @@ All team members
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 03/04/2026
 \end{minipage} \\
-\midrule\noalign{}
+\hline
 \endhead
-\bottomrule\noalign{}
+\hline
 \endlastfoot
 \end{longtable}
+\end{adjustwidth}
+\arrayrulecolor{black}
 \endgroup
 
 \subsection{Phase 2: Final Submission (from 06/04/2026 to
@@ -1296,25 +1435,22 @@ All team members
 \setlength\LTright{0pt}
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.05}
-\begin{longtable}[]{@{}
-  p{0.09\textwidth}
-  p{0.31\textwidth}
-  p{0.21\textwidth}
-  p{0.14\textwidth}
-  p{0.14\textwidth}@{}}
-\toprule\noalign{}
+\arrayrulecolor{tableheader!80!black}
+\begin{adjustwidth}{-0.45cm}{-0.45cm}
+\begin{longtable}{|>{\centering\arraybackslash}p{0.09\textwidth}|
+  >{\raggedright\arraybackslash}p{0.30\textwidth}|
+  >{\raggedright\arraybackslash}p{0.20\textwidth}|
+  >{\centering\arraybackslash}p{0.14\textwidth}|
+  >{\centering\arraybackslash}p{0.14\textwidth}|}
+\caption{Phase 2 schedule for development, presentation, and documentation.\label{tab:phase-two}}\\
+\hline
 \rowcolor{tableheader}
-\begin{minipage}[b]{\linewidth}\centering
-Week
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-Task name
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-Responsible
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-Start
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-End
-\end{minipage} \\
+\tableheadcell{Week} &
+\tableheadcell{Task name} &
+\tableheadcell{Responsible} &
+\tableheadcell{Start} &
+\tableheadcell{End} \\
+\hline
 \multirow{4}{=}{\begin{minipage}[b]{\linewidth}\raggedright
 \textbf{1 and 2}
 \end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -1352,6 +1488,7 @@ Justin, Dexter
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 19/04/2026
 \end{minipage} \\
+\hline
 \multirow{4}{=}{\begin{minipage}[b]{\linewidth}\raggedright
 \textbf{3 and 4}
 \end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -1389,6 +1526,7 @@ Justin
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 03/05/2026
 \end{minipage} \\
+\hline
 \multirow{3}{=}{\begin{minipage}[b]{\linewidth}\raggedright
 \textbf{5}
 \end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -1416,6 +1554,7 @@ Prepare scripts
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 10/05/2026
 \end{minipage} \\
+\hline
 \multirow{3}{=}{\begin{minipage}[b]{\linewidth}\raggedright
 \textbf{6}
 \end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -1444,6 +1583,7 @@ All team members
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 17/05/2026
 \end{minipage} \\
+\hline
 \multirow{8}{=}{\begin{minipage}[b]{\linewidth}\raggedright
 \textbf{7}
 \end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -1517,16 +1657,113 @@ All team members
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 23/05/2026
 \end{minipage} \\
-\midrule\noalign{}
+\hline
 \endhead
-\bottomrule\noalign{}
+\hline
 \endlastfoot
 \end{longtable}
+\end{adjustwidth}
+\arrayrulecolor{black}
 \endgroup
 
+\clearpage
+\newgeometry{top=1.6cm,bottom=1.6cm,left=1.2cm,right=1.2cm}
+\begin{landscape}
 \subsection{Internal Deadlines}\label{internal-deadlines}
+\textbf{Phase 1 Schedule}
 
-\includegraphics[width=6.74685in,height=5.12801in]{media/image2.png}
+\vspace{0.5em}
+\noindent
+\begin{ganttchart}[
+  time slot format=isodate,
+  x unit=0.68cm,
+  y unit title=0.55cm,
+  y unit chart=0.56cm,
+  vgrid={*1{draw=tableheader!70!black, dotted}},
+  hgrid,
+  title label font=\footnotesize\bfseries,
+  title/.append style={fill=tableheader, draw=white},
+  group/.append style={fill=tableheader!75, draw=utsblue, rounded corners=1pt},
+  bar/.append style={fill=utsblue!72, draw=utsblue!95},
+  milestone/.append style={fill=utsblue, draw=utsblue},
+  milestone height=.6,
+  bar label font=\footnotesize,
+  group label font=\footnotesize\bfseries,
+  milestone label font=\footnotesize\bfseries,
+  bar label node/.append style={align=right, text width=6.3cm},
+  group label node/.append style={align=right, text width=6.3cm},
+  milestone label node/.append style={align=right, text width=6.3cm},
+  title height=1,
+  include title in canvas=false
+]{2026-03-09}{2026-04-03}
+\gantttitlecalendar{month=name, week}\\
+\ganttgroup{Phase 1: Project Plan}{2026-03-09}{2026-04-03} \\
+\ganttbar{Scope and Objectives}{2026-03-09}{2026-03-12} \\
+\ganttbar{Task Distributions}{2026-03-13}{2026-03-15} \\
+\ganttbar{Team Roles \& Responsibilities}{2026-03-16}{2026-03-16} \\
+\ganttbar{Milestone Timeline}{2026-03-17}{2026-03-18} \\
+\ganttbar{Game Concept \& Learning Goal}{2026-03-18}{2026-03-20} \\
+\ganttbar{Technical Plan}{2026-03-21}{2026-03-22} \\
+\ganttbar{Quantum Design Sketch}{2026-03-23}{2026-03-29} \\
+\ganttbar{Initial Quantum Prototype}{2026-03-23}{2026-03-29} \\
+\ganttbar{Documentation Update}{2026-03-30}{2026-04-03} \\
+\ganttmilestone{Project Plan Review}{2026-03-30} \\
+\end{ganttchart}
+\end{landscape}
+\clearpage
+\begin{landscape}
+\textbf{Phase 2 Schedule}
+
+\vspace{0.5em}
+\noindent
+\begin{ganttchart}[
+  time slot format=isodate,
+  x unit=0.36cm,
+  y unit title=0.55cm,
+  y unit chart=0.43cm,
+  vgrid={*1{draw=tableheader!70!black, dotted}},
+  hgrid,
+  title label font=\footnotesize\bfseries,
+  title/.append style={fill=tableheader, draw=white},
+  group/.append style={fill=tableheader!75, draw=utsblue, rounded corners=1pt},
+  bar/.append style={fill=utsblue!72, draw=utsblue!95},
+  milestone/.append style={fill=utsblue, draw=utsblue},
+  milestone height=.6,
+  bar label font=\scriptsize,
+  group label font=\small\bfseries,
+  milestone label font=\small\bfseries,
+  bar label node/.append style={align=right, text width=6.3cm},
+  group label node/.append style={align=right, text width=6.3cm},
+  milestone label node/.append style={align=right, text width=6.3cm},
+  title height=1,
+  include title in canvas=false
+]{2026-04-06}{2026-05-23}
+\gantttitlecalendar{month=name, week}\\
+\ganttgroup{Phase 2: Final Submission}{2026-04-06}{2026-05-23} \\
+\ganttbar{Map moves to gates}{2026-04-06}{2026-04-11} \\
+\ganttbar{Design probabilistic storage logic}{2026-04-12}{2026-04-16} \\
+\ganttbar{API setup}{2026-04-17}{2026-04-19} \\
+\ganttbar{Create a quantum state of the chessboard}{2026-04-20}{2026-04-26} \\
+\ganttbar{Implement Quokka Backend}{2026-04-27}{2026-04-30} \\
+\ganttbar{Create IPyWidgets for online play}{2026-04-27}{2026-05-03} \\
+\ganttmilestone{Finish Coding}{2026-05-03} \\
+\ganttbar{Prepare slides}{2026-05-04}{2026-05-08} \\
+\ganttbar{Prepare scripts}{2026-05-08}{2026-05-10} \\
+\ganttmilestone{Presentation Rehearsal}{2026-05-10} \\
+\ganttbar{Update Quantum Logic}{2026-05-11}{2026-05-12} \\
+\ganttbar{Update Code}{2026-05-13}{2026-05-17} \\
+\ganttbar{Game Overview}{2026-05-18}{2026-05-22} \\
+\ganttbar{How to Play}{2026-05-18}{2026-05-22} \\
+\ganttbar{Quantum Mechanics Used}{2026-05-18}{2026-05-22} \\
+\ganttbar{Quantum Execution}{2026-05-18}{2026-05-22} \\
+\ganttbar{Game Flow Diagram}{2026-05-18}{2026-05-22} \\
+\ganttbar{How to Run the Game}{2026-05-18}{2026-05-22} \\
+\ganttbar{Notes for Markers}{2026-05-22}{2026-05-23} \\
+\ganttmilestone{Documentation Audit}{2026-05-21}
+\end{ganttchart}
+\end{landscape}
+\restoregeometry
+\clearpage
 
 \subsection{Presentation Plan}\label{presentation-plan}
 
@@ -1536,25 +1773,22 @@ All team members
 \setlength\LTright{0pt}
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.05}
-\begin{longtable}[]{@{}
-  p{0.15\textwidth}
-  p{0.12\textwidth}
-  p{0.25\textwidth}
-  p{0.12\textwidth}
-  p{0.24\textwidth}@{}}
-\toprule\noalign{}
+\arrayrulecolor{tableheader!80!black}
+\begin{adjustwidth}{-0.45cm}{-0.45cm}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.15\textwidth}|
+  >{\centering\arraybackslash}p{0.12\textwidth}|
+  >{\raggedright\arraybackslash}p{0.24\textwidth}|
+  >{\raggedright\arraybackslash}p{0.12\textwidth}|
+  >{\raggedright\arraybackslash}p{0.23\textwidth}|}
+\caption{Presentation plan for the final project demonstration.\label{tab:presentation-plan}}\\
+\hline
 \rowcolor{tableheader}
-\begin{minipage}[b]{\linewidth}\centering
-\textbf{Section}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-\textbf{Recommended duration}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-\textbf{Description}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-\textbf{Task assign}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-\textbf{Visualisation}
-\end{minipage} \\
+\tableheadcell{Section} &
+\tableheadcell{Recommended duration} &
+\tableheadcell{Description} &
+\tableheadcell{Task assignment} &
+\tableheadcell{Visualisation} \\
+\hline
 \begin{minipage}[b]{\linewidth}\raggedright
 Game overview
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -1566,25 +1800,27 @@ a Split Move to put a piece in two places at once.
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Tran
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Image of Quantum chess
+Image of quantum chess
 
 Table for comparison between traditional and quantum chess
 
 A video of quantum chess
 \end{minipage} \\
+\hline
 \begin{minipage}[b]{\linewidth}\raggedright
 Quantum Mechanics
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 4 -- 5 min
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-This will explain the different Quantum mechanics we used for quantum
-chess. For example, the definition of superposition, Entanglement, and
-Interference with the example from the chessboard.
+This will explain the different quantum mechanics we used for quantum
+chess. For example, the definitions of superposition, entanglement, and
+interference with examples from the chessboard.
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Dexter, Alex
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Quantum Formula
 \end{minipage} \\
+\hline
 \begin{minipage}[b]{\linewidth}\raggedright
 Design Evolution
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -1600,11 +1836,13 @@ Table comparing past and new ideas.
 
 Statistics or reasons why new ideas are better
 \end{minipage} \\
-\midrule\noalign{}
+\hline
 \endhead
-\bottomrule\noalign{}
+\hline
 \endlastfoot
 \end{longtable}
+\end{adjustwidth}
+\arrayrulecolor{black}
 \endgroup
 
 \section{References}\label{references}

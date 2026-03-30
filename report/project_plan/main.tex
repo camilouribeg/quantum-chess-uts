@@ -12,6 +12,7 @@
 \DeclareUnicodeCharacter{2192}{$\rightarrow$}
 \usepackage[english]{babel}
 \usepackage{amsmath,amssymb}
+\usepackage{braket} % provides \ket{...} used in content.tex
 \usepackage{graphicx}
 \graphicspath{{images/}{media/}}
 \usepackage{float}
@@ -24,6 +25,8 @@
 \usepackage{etoolbox}
 \usepackage{footnote}
 \usepackage{pdflscape}
+\usepackage{changepage} % provides the adjustwidth environment
+\usepackage{pgfgantt} % provides the ganttchart environment
 \makesavenoteenv{longtable}
 \patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
 
@@ -55,6 +58,10 @@
 
 \newcommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\tableheadcell}[1]{%
+  \cellcolor{tableheader}%
+  \parbox{\linewidth}{\centering\textbf{#1}}%
+}
 \newcommand{\membername}[1]{\textbf{#1}}
 \newcommand{\memberemail}[1]{{\scriptsize \url{#1}}}
 \newcommand{\ideasubtitle}[1]{%

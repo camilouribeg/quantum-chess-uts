@@ -1,0 +1,128 @@
+\documentclass[12pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\DeclareUnicodeCharacter{0394}{$\Delta$}
+\DeclareUnicodeCharacter{03B1}{$\alpha$}
+\DeclareUnicodeCharacter{03B2}{$\beta$}
+\DeclareUnicodeCharacter{03B8}{$\theta$}
+\DeclareUnicodeCharacter{03C0}{$\pi$}
+\DeclareUnicodeCharacter{03D5}{$\phi$}
+\DeclareUnicodeCharacter{2192}{$\rightarrow$}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\graphicspath{{images/}{media/}}
+\usepackage{float}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{tabularx}
+\usepackage{longtable,booktabs}
+\usepackage{multirow}
+\usepackage{calc}
+\usepackage{etoolbox}
+\usepackage{footnote}
+\usepackage{pdflscape}
+\makesavenoteenv{longtable}
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+
+\usepackage[a4paper, left=2.8cm, right=2.8cm, top=2.5cm, bottom=2.5cm]{geometry}
+\usepackage{parskip}
+\usepackage{fancyhdr}
+\usepackage{sectsty}
+\usepackage{xcolor}
+\usepackage{soul}
+\usepackage[numbers]{natbib}
+\usepackage{hyperref}
+\usepackage{xurl}
+\usepackage{bookmark}
+\usepackage{ragged2e}
+
+\definecolor{utsblue}{HTML}{003088}
+\definecolor{softyellow}{HTML}{FFF3A3}
+\definecolor{tableheader}{HTML}{DCE8F6}
+\sectionfont{\color{utsblue}}
+\subsectionfont{\color{utsblue}}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=utsblue,
+    urlcolor=utsblue,
+    citecolor=utsblue,
+    pdftitle={Group 5 UTS Intro to Quantum Computing Project Plan}
+}
+
+\newcommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\membername}[1]{\textbf{#1}}
+\newcommand{\memberemail}[1]{{\scriptsize \url{#1}}}
+\newcommand{\ideasubtitle}[1]{%
+  \vspace{0.4em}
+  \noindent\colorbox{tableheader}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{#1}}}
+  \vspace{0.35em}
+}
+\newcommand{\conceptentry}[3]{%
+  \vspace{0.6em}
+  \noindent\colorbox{tableheader}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{#1}}}\par
+  \vspace{0.45em}
+  {\small\textbf{Game Mechanic}}\par
+  {\small\justifying #2\par}
+  \vspace{0.35em}
+  {\small\textbf{Player Experience}}\par
+  {\small\justifying #3\par}
+  \vspace{0.55em}
+  \noindent\textcolor{tableheader!70!black}{\rule{\linewidth}{0.6pt}}\par
+}
+
+\newcommand{\subjectcode}{Project Plan Report}
+\newcommand{\coursename}{UTS Intro to Quantum Computing}
+\newcommand{\studentname}{Group 5}
+\newcommand{\studentid}{Quantum Chess Project}
+
+\title{
+  \textcolor{utsblue}{Group 5 Project Plan}\\[6pt]
+  {\Large \textcolor{utsblue}{Quantum Chess}}\\[10pt]
+  {\large \textcolor{utsblue}{Phase 1 Design and Planning Report}}
+}
+
+\makeatletter
+\let\thetitle\@title
+\makeatother
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Quantum Chess Project Plan}
+\rhead{\subjectcode}
+\cfoot{\thepage}
+\setlength{\headheight}{15pt}
+\setcounter{secnumdepth}{3}
+\setlength{\emergencystretch}{3em}
+
+\begin{document}
+
+\pagenumbering{gobble}
+\begin{titlepage}
+  \centering
+  \vspace*{0.5 cm}
+  \includegraphics[scale=0.3]{UTS_logo.png}\\[1.0 cm]
+  {\scshape\Large \textcolor{utsblue}{\coursename}\\[0.4 cm]}
+  {\scshape\large \textcolor{utsblue}{\subjectcode}\\[1.5 cm]}
+
+  \rule{\linewidth}{0.2 mm} \\[0.4 cm]
+  {\huge \bfseries \textcolor{utsblue}{\thetitle}}\\
+  \rule{\linewidth}{0.2 mm} \\[1.5 cm]
+
+  {\large \textbf{\studentname}\\\studentid}\\[2 cm]
+  {\large Autumn 2026}\\[2 cm]
+  \vfill
+\end{titlepage}
+
+\clearpage
+\pagenumbering{arabic}
+\tableofcontents
+\newpage
+
+\input{sections/content}
+
+\end{document}

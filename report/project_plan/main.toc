@@ -1,0 +1,26 @@
+\babel@toc {english}{}\relax 
+\contentsline {section}{\numberline {1}Project Overview}{2}{section.1}%
+\contentsline {section}{\numberline {2}Group Members}{2}{section.2}%
+\contentsline {section}{\numberline {3}Game Concept \& Learning Goal}{3}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Why Quantum Chess Requires Quantum Mechanics}{10}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Ideas Sketching - Things We Think Would Be Fun}{11}{subsection.3.2}%
+\contentsline {section}{\numberline {4}Quantum Design Sketch}{13}{section.4}%
+\contentsline {subsection}{\numberline {4.1}1. High-Level Quantum System Overview}{13}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}2. Conceptual Circuit Diagrams and Algorithm Sketches}{13}{subsection.4.2}%
+\contentsline {subsubsection}{\numberline {4.2.1}2.1 Create Superposition}{14}{subsubsection.4.2.1}%
+\contentsline {subsubsection}{\numberline {4.2.2}2.2 Probability Accumulation}{14}{subsubsection.4.2.2}%
+\contentsline {subsubsection}{\numberline {4.2.3}2.3 Bell State}{15}{subsubsection.4.2.3}%
+\contentsline {subsubsection}{\numberline {4.2.4}2.4 Merging of Superposition (Interference)}{16}{subsubsection.4.2.4}%
+\contentsline {subsection}{\numberline {4.3}3. Influence of Quantum Effects on Gameplay Outcomes}{17}{subsection.4.3}%
+\contentsline {section}{\numberline {5}Technical Plan}{18}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Tools and frameworks}{18}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Risk Assessment}{18}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Division between classical game logic and quantum routines}{19}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Dynamic Generation and Execution of Quantum Programs}{19}{subsection.5.4}%
+\contentsline {section}{\numberline {6}Initial Quantum Prototype}{20}{section.6}%
+\contentsline {section}{\numberline {7}Milestone Timeline}{22}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Phase 1: Project Plan (09/03/2026 to 01/04/2026)}{22}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Phase 2: Final Submission (from 06/04/2026 to 23/05/2026)}{23}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Internal Deadlines}{24}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}Presentation Plan}{24}{subsection.7.4}%
+\contentsline {section}{\numberline {8}References}{25}{section.8}%

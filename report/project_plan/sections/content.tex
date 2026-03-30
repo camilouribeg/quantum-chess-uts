@@ -1,0 +1,1614 @@
+\section{Project Overview}\label{project-overview}
+
+This project designs and builds a Quantum Chess. The game integrates the
+fundamental principles of quantum mechanics into the framework of
+traditional chess. The goal is to create an interactive platform that
+helps players to understand the quantum concepts through gameplay.
+
+The game builds on classic rules by introducing quantum mechanisms such
+as superposition, interference, measurement and entanglement.
+Specifically, players can perform a "split move'' to cause a piece to
+exist in a superposition of multiple positions simultaneously with a
+certain probability. These states can later be recombined using "merge
+moves''. When pieces interact, a measurement is triggered, which causes
+the probabilistic quantum state to collapse into a defined outcome.
+Unlike traditional chess, the condition for victory in this game
+requires the completion of a king's probability to zero.
+
+Technically, the system combines classic game logic with quantum
+computing. Quantum states and transitions are represented using
+dynamically generated quantum circuits, which are executed on the Quokka
+platform. The initial prototype will demo at least one core quantum
+mechanism and illustrate how the game state influences the construction
+and execution of quantum circuits.
+
+Overall, the project aims to bridge the gap between abstract quantum
+theory and practical understanding by integrating quantum behaviour into
+strategy games.
+
+\section{Group Members}\label{group-members}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{longtable}{p{0.24\textwidth} p{0.16\textwidth} p{0.46\textwidth}}
+\toprule
+\rowcolor{tableheader}
+\textbf{Name} & \textbf{Role} & \textbf{Responsibilities} \\
+\midrule
+\membername{Justin Katsilis}\par
+\memberemail{justin.katsilis@student.uts.edu.au} &
+\textbf{Integration} &
+{\justifying Handle system integration, probabilistic logic design, and quantum state
+implementation, supporting development across all stages.} \\
+\midrule
+\membername{Tran Phan}\par
+\memberemail{TranHuuDuc.Phan@student.uts.edu.au} &
+\textbf{Project Coordinator} &
+{\justifying Lead game concept design, technical planning, and quantum logic mapping
+across multiple phases, ensuring balanced contributions in both design
+and implementation.} \\
+\midrule
+\membername{Dexter Simington}\par
+\memberemail{dexter.simington@student.uts.edu.au} &
+\textbf{Game Design} &
+{\justifying Lead gameplay design contributes to prototype development and
+implementation during the coding phase.} \\
+\midrule
+\membername{Alex Goulden}\par
+\memberemail{alex.r.goulden@student.uts.edu.au} &
+\textbf{Quantum Leader} &
+{\justifying Responsible for quantum system design and mapping game mechanics to
+quantum circuits, contributing to core technical development.} \\
+\midrule
+\membername{Yaxin Ji}\par
+\memberemail{Yaxin.Ji-1@student.uts.edu.au} &
+\textbf{Documentation} &
+{\justifying Responsible for documentation and contributes to probabilistic logic
+design, ensuring consistent reports and support for technical
+development.} \\
+\midrule
+\cellcolor{softyellow}\membername{Camilo Uribe}\par
+\cellcolor{softyellow}\memberemail{128070702+camilouribeg@users.noreply.github.com} &
+\cellcolor{softyellow}\textbf{Design and Documentation Support} &
+\cellcolor{softyellow}{\justifying
+\hl{Temporary placeholder responsibilities: support report design,
+layout improvement, and documentation assistance. Update tomorrow when
+the exact tasks are confirmed.}} \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\section{Game Concept \& Learning
+Goal}\label{game-concept-learning-goal}
+
+\begin{itemize}
+\item
+  A clear description of the game mechanics and player experience
+\item
+  The specific quantum concept(s) the game is built around
+\item
+  A brief explanation of why the game requires quantum mechanics
+\end{itemize}
+
+\conceptentry{Standard Chess}{
+\begin{itemize}
+\item Standard moves in normal chess games
+\item Basic and capture Jump (knight in an ``L'' path)
+\item Basic and capture Slide (Bishop in a diagonal path, Rook in a horizontal and vertical path and Queen in both diagonal and horizontal and vertical path)
+\item Basic Pawn Step (one or two squares from the start position, otherwise one square forward)
+\item Pawn capture (1 square forward diagonally)
+\item Castle (kingside and queenside castle move two square and the rock stay next to the king)
+\item Basic and Capture En Passant
+\end{itemize}
+}{
+Thanks to the standard moves in normal chess, players will feel familiar with the base game rules and will be able to approach quantum chess with some prior knowledge of how the fundamentals work.
+}
+
+\conceptentry{Classical (Deterministic)Move}{
+A classical move can be played on any type of chess piece and will result in a deterministic position on the board -- this is equivalent to regular chess moves. A classical move can only be played if the piece already exists in a square with 100\% probability, i.e. a classical move cannot be made with a piece that exists in a superposition.
+
+Players only have a limited number of classical moves available to encourage the use of split moves.
+}{
+Not only does this add functionality to distinguish between the quantum concepts of superposition and entanglement to be implemented into the game mechanics (more on this below), but it also provides players with a sense of control over their moves.
+}
+
+\conceptentry{Superposition -- Split Moves}{
+A split move is when non-pawn pieces can move to two different target squares by using a standard jump or standard slide. For example, when we start the match, the white horse is on b1. After making its first move, it now exists in a1 and c3 as a superposition. For split moves, a target square is only valid when it is empty and if the piece will not capture any opponent pieces. Split moves are limited to creating a superposition of two different positions.
+}{
+Split move creates unpredictability in quantum chess. As the game now has many distinct outcomes, it forces the players to think of plans for multiple possibilities. By limiting the superposition to two positions, it avoids cluttering the board and creates a more user-friendly experience.
+}
+
+\conceptentry{Quantum Measurement -- Collapse of superposition}{
+The effect of measurement is the collapse of the state's superposition. As mentioned above, pieces can enter superposition through a split move. Eventually, this superposition must collapse to make meaningful progress towards the state of the game. Measurement of a piece in superposition can occur whenever a piece interacts with another piece and can occur in three different ways (for example, let your piece be in superposition):
+
+1. Measurement of your piece will occur if an opponent's piece travels through one of the squares that your piece is on. E.g. If you play a split move with a knight from b2 to a4 and c4, and the opponent's rook passes through c4, your knight's superposition collapses on one of the squares. If the knight's position collapses on the square the opponent moved through, then their move becomes illegal, and so their move is nullified, and the turn of play switches back to you.
+
+\begin{center}
+\includegraphics[width=1.45in]{media/image9.png}
+\end{center}
+
+2. If your opponent attacks on c4 rather than moving through it, it is guaranteed to land on that square. Now, if your knight collapses on c4, then it is captured, and if it collapses on a4, then it is not captured.
+
+\begin{center}
+\includegraphics[width=1.55in]{media/image7.png}
+\end{center}
+
+3. This method of measurement applies to pieces that move a distance of more than one square and hence applies to all pieces except for the knight and the king, since they either do not have a clear pathing or are guaranteed to move only one square (also excluding pawns since they cannot enter superposition). Say you perform a split move with your rook from b1 to b5 and d1. Your rook will collapse if the opponent moves a piece through the line of action of your rook, e.g. their queen from e7 to a3. This intersects the rook's line of action from b1 to b5 at b4 and hence collapses its state. This can also be self-triggered by moving your own piece through the pathing of one of your previously moved pieces. This method of measurement only applies if the piece to be measured made their line of action at most 2 moves ago.
+
+\begin{center}
+\includegraphics[width=1.5in]{media/image11.png}
+\end{center}
+
+\textbf{Note:} Methods 1 and 3 will trigger measurement regardless of whether the opponent performs a deterministic classical move or a split move. However, method 2 will only trigger measurement if the opponent makes a classical move; otherwise, entanglement will be triggered between the two pieces (more on this below).
+}{
+Players will constantly be playing split moves across the board, and there needs to be sufficient ways of collapsing the superpositions. These implementations will allow players multiple ways of measuring their pieces and even their opponents' pieces. This also gives the player a sense of control rather than the game seeming like it purely relies on chance, which will increase player engagement. By limiting method 3 of measurement to apply at most two moves ago, this avoids players having to memorise the lines of action made by pieces, which otherwise would overwhelm them on top of all the other new set of quantum rules.
+}
+
+\conceptentry{Entanglement}{
+Entanglement demonstrates how the state of a chess piece is connected to the state of another piece, despite their distance on the chessboard. If one piece is affected, it will also happen to the other. The two entangled pieces can belong to the same player or either player. In quantum chess, multiple entanglements are allowed to happen. (Farina, 2021)
+
+For example, we will use the example from above. When the white knight first executes a split move to exist in a superposition at a4 and c4, if the black rook then makes a split move to a4 and f6, it becomes entangled with the white knight since they now occupy the same square, a4, in a superposition. Now, these two entangled pieces are linked, and so if one piece is measured, it will instantaneously determine the position of the other one. However, to determine which square will be chosen from the measurement of the entangled piece, we need to distinguish between the two moves. This will be initialised by the player's choice of order for the split move. To make things clear lets give an example: Player 1 plays a split move with the white knight, choosing the square c4 first and then a4. Then Player 2 plays a split move with the black rook, choosing the square f6 and then a4. Because the entanglement occurs on Player 1's first choice and Player 2's second choice, the two qubit system will be initialised through the bell state \textbar{} psi \textgreater{} = 1/sqrt(2) (\textbar01\textgreater{} + \textbar10\textgreater) where the first and second qubit in each basis \textbar01\textgreater{} or \textbar10\textgreater{} represents Player 1 and Player 2 respectively and the qubit's value represents the position chosen once measured. E.g. Say Player 1's knight later gets measured and collapses randomly on a square that they picked as their second choice, the value of the first qubit has been measured to be a 1. This then guarantees that the value of the second qubit is 0 from the entangled quantum state. Alternatively, if the entanglement occurs on Player 1 and Player 2's first or second choice, the system takes on the Bell state \textbar{} psi \textgreater{} = 1/sqrt(2) (\textbar00\textgreater{} + \textbar11\textgreater).
+
+\begin{center}
+\includegraphics[width=1.55in]{media/image8.png}
+\end{center}
+}{
+Entanglement game mechanics make a player feel like a guessing game because pieces act like they can be in multiple places at once. The players have to take big risks, as moving into a square like b3 or c3 might force a piece to suddenly appear or vanish. This makes the match feel more like a gamble where one choice can change the whole board in just 1 move.
+}
+
+\conceptentry{Interference -- Merge Move}{
+A merge move essentially is the inverse of a split move. Two source squares of one piece in superposition are merged into a single target square by using a standard jump or standard slide. This option is only available to the player if one of their pieces is in superposition and there are available intersections of legal moves from the two positions.
+
+\begin{center}
+\includegraphics[width=1.65in]{media/image6.png}
+\end{center}
+
+In this example, the white knight originally on b2 entered a superposition on a4 and c4 and on white's next move, they performed a merge move onto b6, now with a certain probability. Here, there are only two legal intersections between the superposed knights on a4 and c4: b6 or b2 (where it originally split from).
+
+\begin{center}
+\includegraphics[width=1.65in]{media/image16.png}
+\end{center}
+
+In this example, the white bishop originally on d2 entered a superposition on c1 and h6 and on white's next turn, they performed a merge move onto f4 with a certain probability. Here, since the bishop is in a superposition along a singular diagonal, there are multiple intersections and hence multiple positions that the bishop can merge onto (available intersections: d2, e3, f4, g5). Note, the superposed bishop cannot merge onto a square in which it already occupies, c1 and h6.
+
+For this game mechanic to be based on quantum interference rather than just additive probabilities, we take into account the phase difference between the two paths.
+}{
+This puts more control into the player's hands when choosing to merge a superposition instead of constantly playing probabilistic moves, which would create a frustrating player experience.
+}
+
+\conceptentry{Superposition/Measurement -- Capturing the King}{
+If you check your opponent's king with a classical move, then the game continues standardly. However, if you perform a split move and from one of those positions the piece threatens the opponent's king with a check, this is called a partial check and requires one of the following actions:
+
+\begin{center}
+\includegraphics[width=1.45in]{media/image14.png}
+
+\emph{The king is in partial check by the bishop on b4}
+\end{center}
+
+1. The king must move out of the way.
+
+\begin{center}
+\includegraphics[width=1.45in]{media/image4.png}
+
+\emph{The king can escape to g8}
+\end{center}
+
+2. The partial check can be blocked by another piece (must be a classical move).
+
+\begin{center}
+\includegraphics[width=1.55in]{media/image15.png}
+
+\emph{The knight can block the partial check by moving to c5}
+\end{center}
+
+3. The threat must be neutralised via measurement (see Quantum Measurement -- Collapse of superposition). This third option is risky since there is a chance that by measuring the attacker, the state collapses on the square that partially checks the king. If this occurs, then the person loses, but if the state collapses on the other square, then the king is no longer in a partial check. Due to the risk involved, this option should only be used in dire situations.
+
+\begin{center}
+\includegraphics[width=1.55in]{media/image5.png}
+
+\emph{In this modified position, there is nowhere for the king to escape to, and there is no piece that can block the partial check. Hence, the only move for black is to measure the bishop on b4 by attacking it with the rook and hope that the bishop's position collapses on b2 instead of b4, otherwise white wins the game via checkmate.}
+\end{center}
+
+Regardless of whether the king is checked through a deterministic or a split move, if none of the three above mentioned actions can legally be made in response, then the king is in checkmate and the game ends.
+
+\textbf{Note}: a classical or split move can be used to block the partial check or measure the attacker.
+}{
+This adds uncertainty to the win condition of chess due to the game's addition of split moves. Players now have multiple methods for attacking or defending the king. The 3rd choice of action in check allows for a last-ditch attempt to avoid checkmate if no other move is available.
+}
+
+\conceptentry{Quantum Measurement -- Panic Button}{
+This will result in the collapse/measurement of the entire chessboard, i.e. collapsing the state of every piece in a superposition. This game mechanic can be used by any player at any state of the game; however, it is only available as a one-off use (one per player, so it can be activated at most two times in one game) and can only be activated during the player's turn. By pressing the Panic Button, the player's turn is not used up, and hence can make their move based on the newly determined board position.
+}{
+This will create emotional fluctuation for players as their planned moves vanish. Then, they will have to make a whole new plan again for both attack and defence.
+}
+
+\conceptentry{Superposition Entanglement}{
+Standard moves in quantum chess:
+
+Excluded Jump
+
+Excluded Slide
+
+Excluded Pawn Step
+
+Excluded Pawn Two step
+
+Excluded En Passant
+
+Excluded Castle
+
+They are excluded from being moved because the target square is occupied by a superposition piece of the same colour but with a different type.
+}{
+This makes quantum chess more difficult and fun to play than standard chess. The players now have to think of more scenarios where they could perform in normal chess games.
+}
+
+\conceptentry{Interference}{
+Interference occurs when pieces interact with each other. There are 2 types of interference: constructive and destructive interference, causing the chance of a piece supposed to be on a specific square to go up and down, respectively (Raat et al., 2025). For example, a king is currently in a1. Constructive interference happens when there are multiple split paths converging on the same square (here a1), which can amplify probability --- p(a1) jumps to \textasciitilde0.73. Destructive interference occurs when p(a2) collapses to \textasciitilde0.02 despite the piece having visited a2 earlier. (Cantwell C, 2019).
+}{
+Thanks to the interference, players now have to consider their choice carefully to avoid unwanted types of interference, which will add more outcomes from just one move.
+}
+
+\subsection{Why Quantum Chess Requires Quantum
+Mechanics}\label{why-quantum-chess-requires-quantum-mechanics}
+
+Traditional chess is a much simpler game with fewer possible planned
+outcomes, but quantum chess uses physics to add more variables.
+Superposition allows a piece to be in two places at once. This means we
+don't know the future until we try playing that move. Moreover, pieces
+can also become entangled, which means what happens to one piece
+immediately changes another. Because of these rules, quantum mechanics
+will add surprise and interesting ideas to normal chess with
+probabilities.
+
+The reason for requiring quantum mechanics in this game is that its core
+gameplay is built upon uncertainty, the coexistence of multiple possible
+states, and the probabilistic resolution of outcomes, which cannot be
+naturally represented by the deterministic rules of classical chess. In
+traditional chess, each piece occupies only one definite square at any
+given moment, and every move results in a unique and clear board state.
+In contrast, Quantum Chess introduces mechanisms such as superposition,
+interference, and entanglement, allowing pieces to exist in multiple
+possible positions, and only when a measurement is performed does the
+game state collapse into a definite outcome.
+
+Therefore, quantum mechanics is not merely a thematic addition in this
+game, but rather the foundation of game logic itself. It provides a
+formal framework for modelling branching positions, uncertain captures,
+and correlated behaviours between pieces. These quantum effects directly
+influence move legality, tactical planning and players' risk-based
+decision making during gameplay. Without quantum mechanics, the game's
+core features would either lose their meaning or have to be replaced by
+arbitrary non-classical rules. Therefore, quantum mechanics is necessary
+for both the game's design concept and its functional mechanics.
+
+\subsection{Ideas Sketching - Things We Think Would Be Fun}\label{ideas-sketching}
+
+\ideasubtitle{Alex}
+
+\begin{itemize}
+\item For sake of understanding,
+\item Player 1 = Player
+\item Player 2 = Opponent
+\item Some method of entangling oneself with the opponent to introduce stakes
+into the game, added risk of.
+\item When a Player makes the decision to move, he can do so by splitting it
+into two different moves - both being in their respective place at the
+same time, but with 50\% probability. When their next turn comes around,
+they can then act upon this further.
+\item ?Act of cutting off pathway of piece. If an Opponent makes the decision
+to move a piece through the line of action of the Player's, thus
+`collapsing' the outcome of one of their moves?
+\item Amalgamate pieces: split a piece 50 50, then do the same to another
+piece - then if you move a half of one to the same place as half of
+another - they become a mixed piece of both (knight-bishop e.g) with
+movement qualities of the two (knight-bishop continuous L shaped
+diagonal movement)
+\item ?Panic Button - a nuke button either player can press that forces all
+pieces on the board to collapse into a deterministic position?
+\end{itemize}
+
+\noindent\textbf{\ul{Redlining -}}
+\begin{itemize}
+\item Utilising the fact that there\textquotesingle s a limit to how many
+qubits can be running at a time on Quokka, a Redline function could be
+implemented to force everything on the board to collapse if Quokka fails
+to run API'd code - this raises the stakes as it creates a dependency on
+the
+\end{itemize}
+
+\noindent\ul{Would the act of taking two turns at once (but required to be two
+separate pieces) add a fun element?}
+\begin{itemize}
+\item It could allow the players to build micro-strategies, with the outcomes
+paying off or resulting in a risk when their next turn comes around. For
+example, the Player splits a piece in half (knight), and then another
+piece (bishop) with one of the position for both set be on the same
+square of the board, thus when their next turn comes around - if there
+is no interference - they get an evolved piece (knight-bishop) due to
+the 100\% mixture of both.
+\item \textbf{BUT}, if the Opponent on his turn determines to move to a place
+where one of these Player pieces would land (with a 100\% probability
+piece), it causes the Players piece to be forced into the other position
+they picked. If the Opponent decided to move on his second turn another
+piece (also 100\%) to that final location where the Players prior piece
+was necessitated to move, it would cause that Players piece to be lost.
+\end{itemize}
+
+\noindent\ul{What if the Opponent or the Player moved a 50\% probability piece
+onto the others 50\% probability piece?}
+\begin{itemize}
+\item It would cause the two to be Married, now both players control the piece
+- and can fight over it on their respective turns, (would this be fun to
+have splittable? It would cause a turn to be lost for whoever chooses
+to)
+\end{itemize}
+
+\noindent\textbf{Regarding qubits and limitations}
+\begin{itemize}
+\item Turn it into a gameplay element? Perhaps a Players positions for their
+prior moves are measured on every next turn they receive- and the same
+for the opponent. Thus each opposing player has the option to interfere
+with the other before states are finalised
+\end{itemize}
+
+\ideasubtitle{Justin}
+
+\begin{itemize}
+\item Choice of making a deterministic move or a split move involving
+superposition
+\item Deterministic and split moves, where a split move is one that creates a
+superposition of positions of the piece
+\item Limited amount of positions created by a split move superposition
+\item Say a split move creates a superposition of piece positions at
+coordinates A and B (50 50 probability), if you chose to branch off from
+one possible position, e.g. A, that would increase the chance that the
+original move did actually occur at position A rather than B (i.e. from
+50\% A 50\% B to 75\% A 25\% B). Either you successfully moved from A
+(75\% success) or the piece actually moved to B originally and the 2nd
+move never happens.
+\end{itemize}
+
+\ideasubtitle{Yaxin}
+
+\begin{itemize}
+\item Maybe could add Quantum Energy to prevent unlimited superposition? Using
+split move, teleport, or entanglement would consume energy.
+\end{itemize}
+
+\section{Quantum Design Sketch}\label{quantum-design-sketch}
+
+\begin{itemize}
+\item
+  High-level description of the quantum system (number of qubits,
+  structure, measurements)
+\item
+  Conceptual circuit diagrams or algorithm sketches
+\item
+  Where and how quantum effects influence gameplay outcomes\\
+  (Hand-drawn diagrams are acceptable if neat and legible)
+\end{itemize}
+
+\subsection{1. High-Level Quantum System
+Overview}\label{high-level-quantum-system-overview}
+
+The Quantum Chess prototype uses a hybrid architecture combining a
+classical system and a quantum system. The classical game engine handles
+standard chess rules, turn order, legal move checks, and board updates.
+The quantum system is activated only when uncertainty is introduced into
+a move, such as during split moves, merge moves, and measurements.
+
+A big limitation to the design of such a game as quantum chess is the
+number of qubits required and what they encode. If we allocate one qubit
+per piece for 32 pieces on the board, this exceeds the Quokka's 27-qubit
+simulation. Therefore, we chose an experimental method for what the
+value of a qubit encodes by using classical and quantum bits together.
+In the project, the binary outcomes of the qubit are used to determine
+if a piece is measured in position A or B, where these positions are
+stored classically in Python variables (which are not limited to 27 of
+them). Furthermore, to avoid allocating one qubit per piece on the
+board, we aim to only run QASM code sequentially using minimal qubits --
+1 or 2 at a time. This will be achieved by creating a list of QASM code
+for each individual piece on the board, and each time a player chooses
+an action on one of the pieces, QASM code will be appended onto the
+appropriate string of code. This way, the quantum state of each piece is
+preserved since each time it needs to be modified or accessed
+(measured), the current state of the QASM code for that piece can be
+sent to the Quokka. Just this alone will cause ambiguity regarding which
+qubit is which, and hence, by using variables for the qubits inside the
+list of QASM code with f-strings, this issue is solved. This allows for
+organised, dynamically and programmatically generated QASM code.
+
+A superposition is created through a quantum operation that maps the
+source state into multiple legal target branches. When the game requires
+a definite result (such as collision, capture resolution, or validity
+checking), a measurement is performed. After the measurement, the
+superposition collapses, and the piece remains on only one square.
+
+For more complex scenarios, additional qubits can be introduced to
+represent multiple branches or relationships between different pieces.
+This allows the design to be extended to entanglement and more
+probability interactions.
+
+\subsection{2. Conceptual Circuit Diagrams and Algorithm
+Sketches}\label{conceptual-circuit-diagrams-and-algorithm-sketches}
+
+The three hand-drawn circuit diagrams illustrate the three main quantum
+concepts used in the prototype: superposition, weighted outcomes, and
+entanglement. These diagrams are used to demonstrate how quantum
+mechanics is incorporated into the game.
+
+\subsubsection{2.1 Create Superposition}\label{create-superposition}
+
+The first circuit applies a Hadamard gate to a single qubit and then
+measures it. This creates a superposition state with equal probability
+over the two ground states. From a game mechanics perspective, this
+corresponds to a split move, where a piece occupies two possible legal
+branch positions simultaneously before collapsing. Before measurement,
+this move remains undecided. After measurement, the piece collapses to a
+specific classical square. This directly corresponds to the
+split-mechanic described in the project notes.
+
+\includegraphics[width=6.26772in,height=2.55556in]{media/image13.jpg}
+
+\subsubsection{2.2 Probability
+Accumulation}\label{probability-accumulation}
+
+The second circuit diagram adds a y-rotation gate to the initial 0 ket
+state, which is equivalent to applying a Hadamard gate for n = 1 that
+creates a state of equal superposition. The angle that is input into
+this rotation gate is found from the formula in the attached image,
+where n represents the number of moves made from one branch, e.g.
+playing a split move for the first time means n = 1, and branching off
+from one of those positions again means n = 2. From a conceptual level,
+this indicates that the branches of piece superpositions do not
+necessarily remain in perfect balance. Instead, one outcome can become
+more likely than the other. This idea aligns with the project
+discussion, which suggests a piece can first be split with a 50\%
+probability. Then, after the player performs the next action based on
+one of the branches, the probability shifts toward that branch, for
+example, from 50\% to 80\%. The equations determining the probability
+progressions were chosen so that for n = 1, the initial state has a
+50/50 probability, and for the next few moves in that branch, the
+probabilities develop aggressively to a higher value whilst approaching
+a probability of 1 as an asymptote. In the game, this means the player's
+decisions can influence which branch is more likely to become the final
+classical result.
+
+Additionally, this circuit is designed so that it can be readily applied
+to a state that might already be in a superposition since the angle
+parameter the gate takes as an input is additive, i.e.
+R\textsubscript{y}(θ) * R\textsubscript{y}(θ) = R\textsubscript{y}(2θ).
+
+\includegraphics[width=6.11458in,height=2.92627in]{media/image17.jpg}
+
+Table of Probabilities and Angles:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1033}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4344}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4623}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+n
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+P\textsubscript{n}(1)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+θ\textsubscript{n}
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+0.5000
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+1.5708
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+2
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+0.8000
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2.2143
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+3
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+0.9000
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2.4981
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+4
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+0.9412
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2.6400
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+5
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+0.9615
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2.7250
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\end{longtable}
+
+\subsubsection{2.3 Bell State}\label{bell-state}
+
+The third circuit diagram uses a Hadamard gate followed by a controlled
+operation to create a Bell state between two qubits. This is the
+standard conceptual model for entanglement. In the game, entanglement
+can represent two interconnected pieces, or two linked outcomes that can
+no longer be treated independently. Once these two states become
+entangled, a measurement on one part of the system will influence the
+possible results of the other part. This provides a natural
+circuit-level representation for the project's entanglement mechanics
+and other linked interactions that may be added later.
+
+\includegraphics[width=6.26772in,height=3.41667in]{media/image12.jpg}
+
+\subsubsection{2.4 Merging of Superposition
+(Interference)}\label{merging-of-superposition-interference}
+
+This fourth circuit diagram applies a Hadamard gate followed by an
+R\textsubscript{z}(ϕ) gate, followed by a second Hadamard gate. This
+circuit will be applied whenever a player wants to merge a piece in
+superposition into a deterministic position, which will occur with a
+certain probability P(0) = cos\^{}2(ϕ/2).
+
+Instead of the probability at the recombined square being 100\% that is
+independent of phase (P(at merged square) = \textbar α\textbar\^{}2 +
+\textbar β\textbar\^{}2 = 1), our probability takes interference into
+account and relies on the phase difference of the state. The probability
+equations, P(0) = cos\^{}2(Δϕ/2) and P(1) = sin\^{}2(Δϕ/2), are
+calculated from applying a Hadamard gate, followed by an
+R\textsubscript{z}(Δϕ) gate, followed by a second Hadamard gate to the
+quantum state. Since each pathing of the piece could have arrived at the
+merge square with differing histories, this is what encodes the phase
+difference: identical histories give Δϕ = 0, vastly different histories
+give Δϕ = π, with partially different histories giving intermediate
+values. These phases are to be defined as the difference between the
+weighted sum of events (including moves made and distance travelled with
+weighting π/2 and π/4, respectively) between the two pathings.
+
+Therefore, we define,
+
+\(\Delta\phi = \frac{\pi}{2}(1 - {e^{- \kappa(w_{N}^{}(1 - \frac{min(N_{\alpha}^{},\ N_{\beta}^{})}{max(N_{\alpha}^{},\ N_{\beta}^{})})\  + \ w_{D}^{}(1 - \frac{min(D_{\alpha}^{},\ D_{\beta}^{})}{max(D_{\alpha}^{},\ D_{\beta}^{})}))\ })}^{}\),
+where k is the amplification parameter, N is the associated integral
+number of moves made, D is the associated integral number of squares
+traversed, and w\textsubscript{N} and w\textsubscript{D} are the
+weightings of N and D, respectively.
+
+This equation gives Δϕ = 0 when N\textsubscript{α} = N\textsubscript{β}
+since the exponential becomes exp(0) = 1 → π/2(1 - 1) = 0; and Δϕ = π/2
+when N\textsubscript{α} \textgreater\textgreater{} N\textsubscript{β} or
+N\textsubscript{β} \textgreater\textgreater{} N\textsubscript{α},
+exp(...) → 0 and hence Δϕ = π/2(1 - 0) = π/2.
+
+The qubit that is measured from these probabilities now encodes a
+different physical meaning on the board: P(0) measures the likelihood
+that the piece actually merges, and its complementary probability P(1) =
+1 - P(0) gives the likelihood that the pieces never make the merge move.
+
+\includegraphics[width=6.26772in,height=2.875in]{media/image10.jpg}
+
+\subsection{3. Influence of Quantum Effects on Gameplay
+Outcomes}\label{influence-of-quantum-effects-on-gameplay-outcomes}
+
+Quantum effects primarily influence the game's progression in the
+following moments: when a move creates uncertainty, when a player
+attempts to strengthen one possible outcome, and when several correlated
+states must be resolved together. The quantum layer does not change
+every aspect of the game, but rather acts only on specific situations
+that go beyond the standard deterministic chess framework. This allows
+the system to remain controllable while enabling quantum mechanics to
+meaningfully impact gameplay (Cantwell, 2019).
+
+One important effect is positional uncertainty. When a piece enters a
+superposition state, the board no longer contains a single definite
+state. Players can use this to put pressure on multiple squares at the
+same time, delay the determination of a single landing position, or
+force opponents to respond to multiple potential threats. This changes
+the game from planning based purely on fixed positions to planning under
+uncertainty (Cantwell, 2019).
+
+Another important effect is probability control. In this design,
+uncertain outcomes do not necessarily remain equally probable. Players
+can first create a split state and then, through subsequent choices,
+increase the probability of one branch becoming the final outcome. This
+adds a strategic layer to the game because players are not reacting to
+randomness. They can also actively influence which outcome is more
+likely.
+
+Quantum effects also influence the course of the game through the
+dependency between states. When two states become entangled, they can no
+longer be evaluated independently. A change or measurement in one part
+of the system constrains the possible outcomes in another part. This
+creates a new game situation where the value of a move depends on how a
+related state is resolved later, making the board more interconnected
+than in standard chess (Cantwell, 2019; Varga, 2024).
+
+These quantum effects become particularly important when the game
+requires a definite classical result. During capture resolution,
+collision checking, or validity checking, the uncertain quantum state
+must be measured. Measurement collapses all possibilities into a
+concrete result, which is then written back to the classical board.
+Thus, measurement acts as a bridge between the quantum subsystem and the
+standard chess engine.
+
+Overall, in this prototype, the role of quantum mechanics is to expand
+gameplay through correlated outcomes. As a result, the game is no longer
+based solely on deterministic moves, but also on risk management,
+probability shaping, and the resolution of correlated states at the
+right moment.
+
+\section{Technical Plan}\label{technical-plan}
+
+\begin{itemize}
+\item
+  Tools and frameworks to be used (must include Quokka)
+\item
+  How quantum programs will be dynamically generated and executed during
+  gameplay
+\item
+  Division between classical game logic and quantum routines
+\item
+  \hl{Expected challenges} or technical risks
+\end{itemize}
+
+\subsection{Tools and frameworks}\label{tools-and-frameworks}
+
+\begingroup
+\scriptsize
+\setlength\LTleft{0pt}
+\setlength\LTright{0pt}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{longtable}[]{@{}
+  p{0.11\textwidth}
+  p{0.14\textwidth}
+  p{0.16\textwidth}
+  p{0.40\textwidth}
+  p{0.09\textwidth}@{}}
+\toprule\noalign{}
+\rowcolor{tableheader}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Category}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Tool /Framework}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Description}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Explanation}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Cost}
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Quantum Core
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Quokka
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+A quantum computing emulator and hardware interface.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+It executes quantum circuits (such as superpositions and entanglement)
+that define the chess pieces\textquotesingle{} possible states.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Free
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Language
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Python
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+The language of the code
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+It will be used to code the quantum chess
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Free
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Visualisation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Matplotlib
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+A library for creating visualisations.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+It will be used to visualise the quantum chessboard
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Free
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Ram usage
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Student Colab Plan
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+It provided 100 compute units to the user, lasting for 90 days
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+It provides access to different models, such as T4, a CPU with high RAM.
+Hence, we can increase system and GPU RAM usage for stronger quantum
+models.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\$15AUD
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\end{longtable}
+\endgroup
+
+\subsection{Risk Assessment}\label{risk-assessment}
+
+\begingroup
+\tiny
+\setlength\LTleft{0pt}
+\setlength\LTright{0pt}
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{longtable}[]{@{}
+  p{0.05\textwidth}
+  p{0.10\textwidth}
+  p{0.15\textwidth}
+  p{0.14\textwidth}
+  p{0.06\textwidth}
+  p{0.08\textwidth}
+  p{0.07\textwidth}
+  p{0.23\textwidth}@{}}
+\toprule\noalign{}
+\rowcolor{tableheader}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Risk Id}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Priority Rank}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Risk description}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Trigger}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Owner}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Probability}
+
+\textbf{(L / M / H)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Impact}
+
+\textbf{(L / M / H)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Mitigation Response}
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{1}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+High
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Board complexity exceeds Quokka qubit limits
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+The board becomes too complex to calculate.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Team
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+M
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+H
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Limit the number of pieces allowed to be in superposition at once.
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{2}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+High
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Colab loses access to Quokka hardware
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+The Internet or Quokka server goes down during processing.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Team
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+L
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+H
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Always save a version in Colab
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{3}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Medium
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Quantum logic errors
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+A piece moves in a way that breaks physics.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Team
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+L
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+H
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Run a quick "pre-check" on every move before it is finalised.
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{4}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Medium
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Running out of Colab credits
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Spending compute units too fast
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Team
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+L
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+M
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Top-up compute units when they are nearly run out.
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\end{longtable}
+\endgroup
+
+\subsection{Division between classical game logic and quantum
+routines}\label{division-between-classical-game-logic-and-quantum-routines}
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  Classical logic
+\end{enumerate}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}[]{@{}p{0.30\textwidth} p{0.62\textwidth}@{}}
+\toprule\noalign{}
+\rowcolor{tableheader}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Component}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Description}
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+``python-chess'' library
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+This library handles most of the classical chess logic for this project,
+such as board representation, move history, turn controller, validating
+legal moves, check and checkmate detection, castling and en passant.
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Notation display
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Use matplotlib to decorate chess board, pieces and animations
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Rendering Engine
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Use matplotlib to decorate chess board, pieces and animations
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\end{longtable}
+\endgroup
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\setcounter{enumi}{1}
+\item
+  Quantum routines
+\end{enumerate}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}[]{@{}p{0.30\textwidth} p{0.62\textwidth}@{}}
+\toprule\noalign{}
+\rowcolor{tableheader}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Component}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Description}
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Qubit Board Creation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Use Qiskit to map each square to a qubit.
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Superposition creation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+The Hadamard gate on the initial state creates a superposition
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Entanglement creation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Hadamard followed by a CZ gate to link two qubits
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Quantum Move (Split)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Apply a Hadamard gate to split a piece into a superposition across two
+target squares
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Quantum Move (Merge)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Use an inverse superposition circuit to merge two superposed pieces into
+one square.
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Interference engine
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Use phase kickback to calculate constructive or destructive probability
+interference on shared squares
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Measurement
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Use an event detector to determine when the measurement is forced to
+happen.
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Collapse Resolver
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Use projective measurement to perform measurement and collapse
+superpositions to definite classical states.
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Probability overlay
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Use an opacity map to render per-square occupation probabilities on the
+board
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Entanglement Indicator
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Use lines to draw connections between entangled pieces.
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Quantum State Inspector
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Use the side panel renderer to debug issues.
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\end{longtable}
+\endgroup
+
+\subsection{Dynamic Generation and Execution of Quantum
+Programs}\label{dynamic-generation-and-execution-of-quantum-programs}
+
+As previously discussed in section 1 of the Quantum Design Sketch,
+quantum programs will be dynamically created by Python functions that
+have been defined for each game mechanic. A list containing 32 string
+elements will be allocated for each individual piece on the board, and
+each time a player chooses an action on one of the pieces, QASM code
+will be appended onto the appropriate string of code by calling a
+specific function, allowing for organised, dynamically and
+programmatically generated QASM code. This way, the quantum state of
+each piece is preserved since each time it needs to be modified or
+accessed (measured), the current state of the QASM code for that piece
+can be sent to the Quokka. Whenever a player makes a move or a piece is
+moved on the board, the pieces involved in that operation will have
+their respective QASM code indexed, appended to by a function, and then
+sent to the Quokka for quantum execution. This will be repeated for
+every individual move the players make sequentially.
+
+\section{Initial Quantum Prototype}\label{initial-quantum-prototype}
+
+Your submission must include a minimal working quantum prototype that:
+
+\begin{itemize}
+\item
+  Uses programmatically generated QASM (not a fixed, hard-coded circuit)
+\item
+  Executes on Quokka
+\item
+  Demonstrates at least one core quantum mechanic that will appear in
+  the final game
+\item
+  Clearly shows how classical game state influences quantum circuit
+  construction or execution
+\item
+  The prototype does not need graphics, polish, or full gameplay. Its
+  purpose is to prove that your game idea is technically real.
+\end{itemize}
+
+\textbf{Link to
+\href{https://colab.research.google.com/drive/1lACB6rPN5BIiGfQaIOUQPVlVC9d3w52M?usp=sharing}{\ul{Colab
+Prototype File}}}
+
+The initial quantum prototype developed for this project is a minimal
+working implementation aimed at demonstrating the technical feasibility
+of Quantum Chess's core idea. The prototype does not attempt to build a
+complete game system in this first phase, but rather focuses on a small
+but functional integration between a classical chess engine and a
+quantum execution backend. Its purpose is to show that classical board
+states can trigger the construction of quantum circuits, that these
+circuits can be executed on Quokka, and that the measurement results can
+be mapped back to a meaningful chess outcome.
+
+The current prototype combines classical rule processing with quantum
+state tracking. Classical chess logic is managed by python-chess, which
+is responsible for maintaining the board, validating legal moves, and
+updating piece positions. On the quantum side, the system tracks a set
+of piece-qubits and uses a custom QuokkaClient to send OPENQASM programs
+to Quokka over HTTP for execution. As described in the code file, this
+prototype uses Python-Chess to handle the classical layer, employs
+Quokka to execute quantum gates and measurements, and tracks a set of
+white piece-qubits to represent quantum-enabled pieces. This
+architecture already reflects the hybrid design for the final game.
+
+A critical requirement of the project is that the prototype must use
+programmatically generated QASM rather than a hard-coded circuit. The
+current implementation meets this requirement in a minimal but valid way
+within functions such as apply\_split\_gate() and
+sample\_measurement\_bit(), where the program strings are dynamically
+generated based on the selected qubit and execution parameters, before
+being sent to Quokka. This means that the prototype does not simply
+replay a static example circuit. Instead, the generated quantum program
+depends on which piece is currently being processed and what operations
+need to be performed at that moment in the game.
+
+\includegraphics[width=6.26772in,height=0.80556in]{media/image3.png}
+
+\emph{Figure 1. Quokka execution output for the split-move operation}
+
+The core quantum mechanism demonstrated by the prototype is the split
+move based on superposition. The core file states that the system
+supports splitting one piece across two legal target squares, and the
+demo output shows that the pawn on e2 is split between e3 and e4, each
+with a probability of 50\%. This is one of the major mechanisms planned
+for the final Quantum Chess game. This prototype does not merely present
+an abstract quantum circuit. It demonstrates a game mechanism that is
+already integrated with the chess movement and board interpretation.
+
+\includegraphics[width=3.10052in,height=5.23578in]{media/image1.png}
+
+\emph{Figure 2. Split-move demonstration in the initial quantum
+prototype}
+
+Moreover, before executing the split move, quantum\_split() checks
+whether both target squares are classically legal from the current board
+position by calling \_is\_legal\_move\_from\_anchor(). The demo output
+also explicitly states that both targets must be classically legal at
+the current position. This means quantum operations are not selected
+independently of the game state. Instead, the current classical board
+state directly determines whether a quantum circuit is allowed to be
+generated and executed.
+
+The prototype also includes the measurement steps necessary to transform
+quantum probabilities into a chess result. Through functions such as
+collapse\_piece() and classical\_move\_with\_measurement(), the system
+can measure a previously split piece and resolve it into a classical
+square before continuing with future board updates. This is crucial
+because it establishes a complete interaction loop between the classical
+and quantum systems: a classical board state triggers a quantum move,
+the quantum state is measured, and the resulting classical position is
+used for the next step of the game. This makes the prototype
+significantly stronger than a stand-alone gate-level demonstration.
+
+At the same time, the scope of the prototype remains intentionally
+limited. The current version mainly demonstrates the split-move
+superposition state and measurement mechanisms, rather than full
+gameplay, advanced entanglement mechanics, or a polished graphical
+interface. This limitation is acceptable because the project's
+requirement for an initial prototype does not include graphics, polish,
+or full game coverage. Its purpose is only to prove the technical
+feasibility of this game idea, and the current implementation has
+achieved this goal by showing a real end-to-end path from board state to
+quantum execution, and back to board state.
+
+Overall, this Initial Quantum Prototype uses programmatically generated
+QASM to execute quantum programs on Quokka, demonstrating a core
+mechanism that will appear in the final game. It clearly shows that the
+classical board state constrains and guides quantum behaviour. Although
+it remains a minimal prototype, it provides a concrete technical
+foundation for future expansions such as weighted outcomes,
+entanglement, and richer gameplay rules.
+
+\section{Milestone Timeline}\label{milestone-timeline}
+
+\begin{itemize}
+\item
+  A week-by-week plan from Phase 1 to final submission
+\item
+  Internal deadlines and integration points
+\item
+  Preparation plan for the final presentation
+\end{itemize}
+
+\subsection{Phase 1: Project Plan (09/03/2026 to
+01/04/2026)}\label{phase-1-project-plan-09032026-to-01042026}
+
+\begingroup
+\scriptsize
+\setlength\LTleft{0pt}
+\setlength\LTright{0pt}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{longtable}[]{@{}
+  p{0.08\textwidth}
+  p{0.32\textwidth}
+  p{0.21\textwidth}
+  p{0.14\textwidth}
+  p{0.14\textwidth}@{}}
+\toprule\noalign{}
+\rowcolor{tableheader}
+\begin{minipage}[b]{\linewidth}\centering
+Week
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Task name
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Responsible
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Start
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+End
+\end{minipage} \\
+\multirow{3}{=}{\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{1}
+\end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Project Overview}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+09/03/2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+15/03/2026
+\end{minipage} \\
+& \begin{minipage}[b]{\linewidth}\raggedright
+Scope and Objectives
+\end{minipage} &
+\multirow{2}{=}{\begin{minipage}[b]{\linewidth}\raggedright
+All team members
+\end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
+09/03/2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+12/03/2026
+\end{minipage} \\
+& \begin{minipage}[b]{\linewidth}\raggedright
+Task Distributions
+\end{minipage} & & \begin{minipage}[b]{\linewidth}\raggedright
+13/03/2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+15/03/2026
+\end{minipage} \\
+\multirow{5}{=}{\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{2}
+\end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Documentation A: Project Overview}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+16/03/2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+22/03/2026
+\end{minipage} \\
+& \begin{minipage}[b]{\linewidth}\raggedright
+Team Roles \& Responsibilities
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+All team members
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+16/03/2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+16/03/2026
+\end{minipage} \\
+& \begin{minipage}[b]{\linewidth}\raggedright
+Milestone Timeline
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tran
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+17/03/2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+18/03/2026
+\end{minipage} \\
+& \begin{minipage}[b]{\linewidth}\raggedright
+Game Concept \& Learning Goal
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tran, Justin
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+18/03/2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+20/03/2026
+\end{minipage} \\
+& \begin{minipage}[b]{\linewidth}\raggedright
+Technical Plan
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tran
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+21/03/2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+22/03/2026
+\end{minipage} \\
+\multirow{3}{=}{\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{3}
+\end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Documentation B: Technical Overview}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+23/03/2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+29/03/2026
+\end{minipage} \\
+& \begin{minipage}[b]{\linewidth}\raggedright
+Quantum Design Sketch
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Alex, Justin, Yaxin
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+23/03/2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+29/03/2026
+\end{minipage} \\
+& \begin{minipage}[b]{\linewidth}\raggedright
+Initial Quantum Prototype
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Justin, Dexter, Yaxin
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+23/03/2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+29/03/2026
+\end{minipage} \\
+\multirow{2}{=}{\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{4}
+\end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Documentation C: Project Plan Review}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+30/04/2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+03/04/2026
+\end{minipage} \\
+& \begin{minipage}[b]{\linewidth}\raggedright
+Documentation update
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+All team members
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+30/04/2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+03/04/2026
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\end{longtable}
+\endgroup
+
+\subsection{Phase 2: Final Submission (from 06/04/2026 to
+23/05/2026)}\label{phase-2-final-submission-from-06042026-to-23052026}
+
+\begingroup
+\scriptsize
+\setlength\LTleft{0pt}
+\setlength\LTright{0pt}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{longtable}[]{@{}
+  p{0.09\textwidth}
+  p{0.31\textwidth}
+  p{0.21\textwidth}
+  p{0.14\textwidth}
+  p{0.14\textwidth}@{}}
+\toprule\noalign{}
+\rowcolor{tableheader}
+\begin{minipage}[b]{\linewidth}\centering
+Week
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Task name
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Responsible
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Start
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+End
+\end{minipage} \\
+\multirow{4}{=}{\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{1 and 2}
+\end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Foundation and Quantum Logic}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+06/04/2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+19/04/2026
+\end{minipage} \\
+& \begin{minipage}[b]{\linewidth}\raggedright
+Map moves to gates
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tran, Alex
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+06/04/2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+11/04/2026
+\end{minipage} \\
+& \begin{minipage}[b]{\linewidth}\raggedright
+Design probabilistic storage logic
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Justin, Yaxin
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+12/04/2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+16/04/202
+\end{minipage} \\
+& \begin{minipage}[b]{\linewidth}\raggedright
+API setup
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Justin, Dexter
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+17/04/2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+19/04/2026
+\end{minipage} \\
+\multirow{4}{=}{\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{3 and 4}
+\end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Coding}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+20/04/2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+03/05/2026
+\end{minipage} \\
+& \begin{minipage}[b]{\linewidth}\raggedright
+Create a quantum state of the chessboard
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Justin, Yaxin, Dexter
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+20/04/2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+26/04/2026
+\end{minipage} \\
+& \begin{minipage}[b]{\linewidth}\raggedright
+Implement Quokka Backend
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tran, Alex
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+27/04/2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+30/04/2026
+\end{minipage} \\
+& \begin{minipage}[b]{\linewidth}\raggedright
+Create IPyWidgets for online play
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Justin
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+27/04/2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+03/05/2026
+\end{minipage} \\
+\multirow{3}{=}{\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{5}
+\end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Presentation Preparation}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+04/05/2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+10/05/2026
+\end{minipage} \\
+& \begin{minipage}[b]{\linewidth}\raggedright
+Prepare slides
+\end{minipage} &
+\multirow{2}{=}{\begin{minipage}[b]{\linewidth}\raggedright
+All team members
+\end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
+04/05/2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+08/05/2026
+\end{minipage} \\
+& \begin{minipage}[b]{\linewidth}\raggedright
+Prepare scripts
+\end{minipage} & & \begin{minipage}[b]{\linewidth}\raggedright
+08/05/2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+10/05/2026
+\end{minipage} \\
+\multirow{3}{=}{\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{6}
+\end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Work update}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+11/05/2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+17/05/2026
+\end{minipage} \\
+& \begin{minipage}[b]{\linewidth}\raggedright
+Update Quantum Logic
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+All team members
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+11/05/2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+12/05/2026
+\end{minipage} \\
+& \begin{minipage}[b]{\linewidth}\raggedright
+Update Code
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+All team members
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+13/05/2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+17/05/2026
+\end{minipage} \\
+\multirow{8}{=}{\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{7}
+\end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Documentation}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+18/05/2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+23/05/2026
+\end{minipage} \\
+& \begin{minipage}[b]{\linewidth}\raggedright
+Game Overview
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tran
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+18/05/2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+22/05/2026
+\end{minipage} \\
+& \begin{minipage}[b]{\linewidth}\raggedright
+How to Play
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Justin
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+18/05/2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+22/05/2026
+\end{minipage} \\
+& \begin{minipage}[b]{\linewidth}\raggedright
+Quantum Mechanics Used
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Alex
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+18/05/2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+22/05/2026
+\end{minipage} \\
+& \begin{minipage}[b]{\linewidth}\raggedright
+Quantum Execution
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Dexter
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+18/05/2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+22/05/2026
+\end{minipage} \\
+& \begin{minipage}[b]{\linewidth}\raggedright
+Game Flow Diagram
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Yaxin
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+18/05/2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+22/05/2026
+\end{minipage} \\
+& \begin{minipage}[b]{\linewidth}\raggedright
+How to Run the Game
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Justin
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+18/05/2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+22/05/2026
+\end{minipage} \\
+& \begin{minipage}[b]{\linewidth}\raggedright
+Notes for Markers
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+All team members
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+22/05/2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+23/05/2026
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\end{longtable}
+\endgroup
+
+\subsection{Internal Deadlines}\label{internal-deadlines}
+
+\includegraphics[width=6.74685in,height=5.12801in]{media/image2.png}
+
+\subsection{Presentation Plan}\label{presentation-plan}
+
+\begingroup
+\scriptsize
+\setlength\LTleft{0pt}
+\setlength\LTright{0pt}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{longtable}[]{@{}
+  p{0.15\textwidth}
+  p{0.12\textwidth}
+  p{0.25\textwidth}
+  p{0.12\textwidth}
+  p{0.24\textwidth}@{}}
+\toprule\noalign{}
+\rowcolor{tableheader}
+\begin{minipage}[b]{\linewidth}\centering
+\textbf{Section}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Recommended duration}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Description}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Task assign}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Visualisation}
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Game overview
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+1 -- 1.5 min
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+This will explain how we add quantum rules to a traditional chessboard.
+It will demonstrate how a player interacts with the game, such as making
+a Split Move to put a piece in two places at once.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tran
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Image of Quantum chess
+
+Table for comparison between traditional and quantum chess
+
+A video of quantum chess
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Quantum Mechanics
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+4 -- 5 min
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+This will explain the different Quantum mechanics we used for quantum
+chess. For example, the definition of superposition, Entanglement, and
+Interference with the example from the chessboard.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Dexter, Alex
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Quantum Formula
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Design Evolution
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+3 -- 4 min
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+This will compare the idea in the Project Plan with the current idea.
+For example, we may delete some quantum rules because it takes too long
+for the computer to progress.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Justin, Yaxin
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Table comparing past and new ideas.
+
+Statistics or reasons why new ideas are better
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\end{longtable}
+\endgroup
+
+\section{References}\label{references}
+\nocite{cantwell2019quantumchess,raat2025quantumcheckers,quantumchessdocs,farina2021making,varga2024nielschess}
+\renewcommand{\bibsection}{}
+\bibliographystyle{plainnat}
+\bibliography{references}

@@ -925,6 +925,7 @@ class QuantumChessEngine:
         return f"White {format_clock(self.white_seconds)} | Black {format_clock(self.black_seconds)} | Clock {active}"
 
     def _toggle_turn(self) -> None:
+        self.start_clock_if_needed()
         self.update_clock()
         self.turn = not self.turn
         self.clock_last_ts = time.time()
@@ -1379,7 +1380,6 @@ class QuantumChessEngine:
             ui_state = {"mode": mode, "step": 0, "piece_id": None, "squares": []}
 
         if mode != "Inspect" and not self.game_over:
-            self.start_clock_if_needed()
             self.update_clock()
 
         if mode == "Inspect":
@@ -1395,7 +1395,15 @@ class QuantumChessEngine:
             if ui_state.get("piece_id") is None:
                 piece = self.select_piece_for_turn(square, anchor_only=True)
                 if not piece:
-                    return f"Select a {self._turn_name()} classical anchor piece first. Quantum branches need Merge or Collapse.", ui_state
+                    quantum_here = self.branch_piece_at_for_turn(square)
+                    if quantum_here and quantum_here.is_quantum:
+                        return (
+                            f"{quantum_here.piece_id} is in superposition ({quantum_here.prob_text()}). "
+                            "To move it, first switch to Collapse/Measure mode and click it to resolve its position, "
+                            "then switch back to Move mode.",
+                            ui_state,
+                        )
+                    return f"No {self._turn_name()} piece there. Click one of your classical pieces to move.", ui_state
                 ui_state["piece_id"] = piece.piece_id
                 ui_state["squares"] = [square]
                 return f"Selected {piece.piece_id} on {square}. Now click destination.", ui_state
@@ -1827,70 +1835,77 @@ def test_quokka(quokka_url, allow_fallback, split_shots, light, dark, selected, 
 
 
 def build_app() -> gr.Blocks:
-    with gr.Blocks(title="Quantum Chess in Colab") as demo:
+    with gr.Blocks(title="Quantum Chess") as demo:
         gr.Markdown(
             """
-            # Quantum Chess in Colab — Quokka QASM Version
-            Click the actual chessboard image to play.
-            **Quantum actions generate OpenQASM at runtime and execute it on Quokka.** Split, collapse, entangle, and merge all call the quantum backend.
-            **Move mode:** click piece → click destination.
-            **Split mode:** click piece → click destination 1 → click destination 2.
-            A live timer is shown for both players. Check/checkmate is evaluated on the current classical projection of the quantum board.
+            # Quantum Chess — Quokka Edition
+            **How to play:** Select a mode below, then click squares on the board.
+            - **Move** — click piece, click destination (classical pieces only; collapse quantum pieces first)
+            - **Split** — click piece, click destination 1, click destination 2 (puts piece in superposition via Quokka)
+            - **Collapse / Measure** — click any superposed piece to resolve it onto one square via Quokka
+            - **Merge** — click a superposed piece, click the target square to attempt quantum interference
+            - **Entangle** — click two pieces to link them with a Bell-state circuit
+            - **Inspect** — click any square to read out quantum state without changing it
+
+            Split probabilities come from real Quokka shot counts and vary each run (quantum randomness). The chess clock starts after the first move.
             """
         )
 
         ui_state = gr.State(default_ui_state("Move"))
+
+        # Controls row — always visible above the board
+        with gr.Row():
+            mode = gr.Dropdown(
+                ["Move", "Split", "Merge", "Collapse / Measure", "Entangle", "Inspect"],
+                value="Move",
+                label="Click mode",
+                scale=2,
+            )
+            new_btn = gr.Button("New Game", variant="primary", scale=1)
+            panic_btn = gr.Button("Panic (collapse all)", scale=1)
+            refresh_btn = gr.Button("Refresh", scale=1)
+            timer_minutes = gr.Slider(
+                minimum=1,
+                maximum=30,
+                value=10,
+                step=1,
+                label="Minutes per side",
+                scale=2,
+            )
+
+        action_msg = gr.Textbox(label="Action", value="Select a mode above, then click the board.", lines=1)
 
         with gr.Row():
             with gr.Column(scale=3):
                 board_img = gr.Image(
                     value=ENGINE.render_board(),
                     type="pil",
-                    label="Clickable actual chessboard",
+                    label="Click to play",
                     interactive=True,
                     height=720,
                 )
-                action_msg = gr.Textbox(label="Action message", value="Click a piece to start.", lines=2)
 
-                with gr.Row():
-                    mode = gr.Dropdown(
-                        ["Move", "Split", "Merge", "Collapse / Measure", "Entangle", "Inspect"],
-                        value="Move",
-                        label="Click mode",
-                    )
-                    new_btn = gr.Button("New Game", variant="primary")
-                    panic_btn = gr.Button("Panic Current Player")
-                    refresh_btn = gr.Button("Refresh")
-
-                timer_minutes = gr.Slider(
-                    minimum=1,
-                    maximum=30,
-                    value=10,
-                    step=1,
-                    label="Timer minutes per side (used when New Game is clicked)",
-                )
-
-                with gr.Accordion("Quantum backend / Quokka settings", open=True):
+                with gr.Accordion("Quantum backend / Quokka settings", open=False):
                     quokka_url = gr.Textbox(
                         value=DEFAULT_QUOKKA_URL,
                         label="Quokka base URL",
-                        info="Use your Quokka URL. The app appends /qsim/qasm if needed.",
+                        info="The app appends /qsim/qasm if needed.",
                     )
                     with gr.Row():
                         allow_fallback = gr.Checkbox(
                             value=False,
-                            label="Allow local fallback only for debugging",
-                            info="Keep OFF for assessment so outcomes require Quokka.",
+                            label="Allow local fallback (debugging only)",
+                            info="Keep OFF for assessment.",
                         )
                         split_shots = gr.Slider(
                             minimum=8,
                             maximum=256,
                             value=64,
                             step=8,
-                            label="Quokka shots for split probability",
+                            label="Quokka shots for split",
                         )
                     with gr.Row():
-                        apply_quantum_btn = gr.Button("Apply Quantum Backend Settings")
+                        apply_quantum_btn = gr.Button("Apply Settings")
                         test_quokka_btn = gr.Button("Test Quokka")
 
                 with gr.Accordion("Board colors", open=False):
@@ -1902,15 +1917,15 @@ def build_app() -> gr.Blocks:
                         last = gr.ColorPicker(value=DEFAULT_LAST, label="Last move")
                         branch = gr.ColorPicker(value=DEFAULT_BRANCH, label="Quantum branch")
 
-                with gr.Accordion("Optional text command / API-style input", open=False):
-                    command = gr.Textbox(label="Command", placeholder="Example: move e2 e4, split g1 e2 h3, state, help")
+                with gr.Accordion("Text command interface", open=False):
+                    command = gr.Textbox(label="Command", placeholder="e.g. move e2 e4 | split g1 e2 h3 | state | help")
                     command_btn = gr.Button("Run Command")
 
             with gr.Column(scale=2):
                 status = gr.Textbox(label="Game status", value=ENGINE.game_status_text(), lines=9)
                 pieces = gr.Dataframe(label="Pieces and quantum states", value=ENGINE.pieces_dataframe())
                 log = gr.Textbox(label="Move log", value=ENGINE.move_log_text(), lines=10)
-                api_json = gr.Code(label="Current API state JSON", value=json.dumps(ENGINE.api_state(), indent=2), language="json", lines=12)
+                api_json = gr.Code(label="API state (JSON)", value=json.dumps(ENGINE.api_state(), indent=2), language="json", lines=12)
 
         common_inputs = [light, dark, selected, last, branch]
         common_outputs = [board_img, status, pieces, log, api_json, ui_state, action_msg]
@@ -1986,8 +2001,8 @@ def build_app() -> gr.Blocks:
 
         gr.Markdown(
             """
-            ## Prototype note
-            This is a playable research prototype. Normal move legality, check, checkmate, and stalemate are handled by `python-chess` on the classical projection. Quantum actions are layered on top, but their outcomes are not hard-coded: split/merge/collapse/entangle construct OpenQASM at runtime and execute it through the Quokka `/qsim/qasm` endpoint. Keep local fallback OFF for assessment. The timer is a server-side chess clock. To avoid flicker, the live timer refreshes the status panel but does not replace the board image every second.
+            ---
+            *Quantum Chess — UTS Introduction to Quantum Computing 2026. Quantum outcomes (split probabilities, collapse results, merge success) come from real circuits executed on [Quokka](https://quokkacomputing.com). Keep local fallback OFF for assessment.*
             """
         )
     return demo

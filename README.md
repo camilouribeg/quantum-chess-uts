@@ -45,7 +45,7 @@ Each action builds an OpenQASM 2.0 circuit at runtime based on the current game 
 Open https://huggingface.co/spaces/camilouribeg/quantum-chess in any browser.
 
 **Google Colab:**
-Open `Untitled0.ipynb`, run all cells. The last cell launches Gradio and prints a public share link valid for 7 days.
+Open `quantum_chess_colab.ipynb`, run all cells. The last cell launches Gradio and prints a public share link valid for 7 days.
 
 **Local:**
 ```bash
@@ -59,9 +59,9 @@ The Quokka URL defaults to `https://quokka1.quokkacomputing.com`. You can change
 ## Files
 
 ```
-app.py                               Gradio app — deployed to HF Spaces
-Untitled0.ipynb                      Colab notebook version (same code)
-G5_quantum_chess_prototype (3).ipynb Earlier prototype (text-based UI)
+app.py                        Gradio app — deployed to HF Spaces
+quantum_chess_colab.ipynb     Colab notebook version (same code, share=True)
+quantum_chess_prototype.ipynb Earlier text-based prototype
 requirements.txt
 generate_circuit_diagrams.py         Generates circuit PNGs for the report
 generate_game_flow_diagram.py        Generates the game flow diagram
